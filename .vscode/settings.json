@@ -1,0 +1,20 @@
+{
+  "conventionalCommits.scopes": [
+    "domain",
+    "fidelity",
+    "application",
+    "parser",
+    "images",
+    "fonts",
+    "exporter-docx",
+    "exporter-pdf",
+    "download",
+    "theme",
+    "ui",
+    "preview",
+    "i18n",
+    "config",
+    "deploy",
+    "docs"
+  ]
+}
