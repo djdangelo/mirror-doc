@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { bulletShapeForDepth } from '../../../src/shared/theme/tokens';
+import {
+  bulletShapeForDepth,
+  inlineCodeSizePt,
+  theme,
+} from '../../../src/shared/theme/tokens';
 
 describe('bulletShapeForDepth', () => {
   it('cycles disc, circle and square by depth', () => {
@@ -10,5 +14,16 @@ describe('bulletShapeForDepth', () => {
       'disc',
       'circle',
     ]);
+  });
+});
+
+describe('inlineCodeSizePt', () => {
+  it('keeps the code to body ratio of the theme at any text size', () => {
+    expect(inlineCodeSizePt(theme.typography.bodySizePt)).toBe(
+      theme.typography.codeSizePt,
+    );
+    expect(inlineCodeSizePt(theme.typography.bodySizePt * 2)).toBeCloseTo(
+      theme.typography.codeSizePt * 2,
+    );
   });
 });

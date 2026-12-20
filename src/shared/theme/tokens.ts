@@ -34,6 +34,11 @@ export interface TypographyTokens {
   readonly superscriptRiseRatio: number;
 }
 
+export interface HeadingRuleTokens {
+  readonly thicknessPt: number;
+  readonly gapPt: number;
+}
+
 export interface SpacingTokens {
   readonly paragraphAfterPt: number;
   readonly blockGapPt: number;
@@ -43,6 +48,7 @@ export interface CodeBlockTokens {
   readonly paddingPt: number;
   readonly borderWidthPt: number;
   readonly inlinePaddingPt: number;
+  readonly tabSize: number;
 }
 
 export interface BlockquoteTokens {
@@ -96,6 +102,7 @@ export interface Theme {
   readonly colors: ThemeColors;
   readonly typography: TypographyTokens;
   readonly headings: Readonly<Record<HeadingLevel, HeadingStyle>>;
+  readonly headingRule: HeadingRuleTokens;
   readonly spacing: SpacingTokens;
   readonly codeBlock: CodeBlockTokens;
   readonly blockquote: BlockquoteTokens;
@@ -175,6 +182,10 @@ export const theme: Theme = {
       ruleBelow: false,
     },
   },
+  headingRule: {
+    thicknessPt: 0.75,
+    gapPt: 4,
+  },
   spacing: {
     paragraphAfterPt: 8,
     blockGapPt: 8,
@@ -183,6 +194,7 @@ export const theme: Theme = {
     paddingPt: 8,
     borderWidthPt: 0.75,
     inlinePaddingPt: 1.5,
+    tabSize: 4,
   },
   blockquote: {
     barWidthPt: 3,
@@ -229,3 +241,6 @@ export const bulletShapeForDepth = (depth: number): BulletShape => {
   const { bullets } = theme.list;
   return bullets[depth % bullets.length] ?? 'disc';
 };
+
+export const inlineCodeSizePt = (textSizePt: number): number =>
+  (textSizePt * theme.typography.codeSizePt) / theme.typography.bodySizePt;
