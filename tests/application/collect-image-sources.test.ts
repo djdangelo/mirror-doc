@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { collectImageSources } from '../../src/application/collect-image-sources';
-import type { DocumentModel } from '../../src/domain/models/document-ast';
+import { collectImageSources } from '@application/collect-image-sources';
+import type { DocumentModel } from '@domain/models/document-ast';
 
 describe('collectImageSources', () => {
   it('collects unique sources in document order, including tables and footnotes', () => {

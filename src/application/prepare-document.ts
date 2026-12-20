@@ -2,16 +2,16 @@ import type {
   ImageResolver,
   ResolvedImage,
   SessionFile,
-} from '../domain/contracts/image-resolver';
-import type { MarkdownParser } from '../domain/contracts/markdown-parser';
+} from '@domain/contracts/image-resolver';
+import type { MarkdownParser } from '@domain/contracts/markdown-parser';
 import type {
   FidelityAnalyzer,
   FidelityWarning,
-} from '../domain/fidelity/fidelity-warnings';
-import type { DocumentModel } from '../domain/models/document-ast';
-import type { ExportOptions } from '../domain/models/export-options';
-import { collectImageSources } from './collect-image-sources';
-import { resolveImages } from './resolve-images';
+} from '@domain/fidelity/fidelity-warnings';
+import type { DocumentModel } from '@domain/models/document-ast';
+import type { ExportOptions } from '@domain/models/export-options';
+import { collectImageSources } from '@application/collect-image-sources';
+import { resolveImages } from '@application/resolve-images';
 
 export interface PrepareDocumentRequest {
   readonly rawMarkdown: string;

@@ -1,11 +1,9 @@
-import type { Localizer } from '../i18n/localizer';
-import type { PickedFile } from '../session/picked-files';
-import { pickedFromList } from '../session/browser-picked-files';
-import { createElement } from '../dom/create-element';
-import { UI } from './ui-classes';
-
-const MARKDOWN_ACCEPT = '.md,.markdown,.mdown,.mkd,text/markdown,image/*';
-const IMAGE_ACCEPT = 'image/*';
+import type { Localizer } from '@presentation/i18n/localizer';
+import type { PickedFile } from '@presentation/session/picked-files';
+import { pickedFromList } from '@presentation/session/browser-picked-files';
+import { createElement } from '@presentation/dom/create-element';
+import { UI } from '@presentation/constants/ui-classes';
+import { MARKDOWN_ACCEPT, IMAGE_ACCEPT } from '@presentation/constants/session';
 
 export interface SourceViewEvents {
   readonly onFiles: (files: readonly PickedFile[]) => void;
@@ -25,7 +23,7 @@ const filePicker = (
   directory = false,
 ): { readonly button: HTMLButtonElement; readonly input: HTMLInputElement } => {
   const input = createElement(document, 'input', {
-    className: 'hidden',
+    className: UI.hiddenInput,
     attributes: { type: 'file' },
   });
   input.accept = accept;
@@ -56,7 +54,7 @@ export const sourceView = (
   let imageCount = 0;
 
   const element = createElement(document, 'div', {
-    className: 'flex flex-wrap items-center gap-2',
+    className: UI.sourceBar,
   });
   const open = filePicker(document, MARKDOWN_ACCEPT, events.onFiles);
   const images = filePicker(document, IMAGE_ACCEPT, events.onFiles);
@@ -67,7 +65,7 @@ export const sourceView = (
   });
   clear.addEventListener('click', events.onClearImages);
   const status = createElement(document, 'span', {
-    className: `${UI.hint} ml-2`,
+    className: UI.sourceStatus,
   });
 
   const refresh = (): void => {

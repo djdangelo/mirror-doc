@@ -1,22 +1,18 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { ConvertMarkdownRequest } from '../../src/application/convert-markdown-use-case';
+import type { ConvertMarkdownRequest } from '@application/convert-markdown-use-case';
 import type {
   PrepareDocumentRequest,
   PreparedDocument,
-} from '../../src/application/prepare-document';
-import type { ExportResult } from '../../src/domain/contracts/export-result';
-import { fidelityWarning } from '../../src/domain/fidelity/fidelity-warnings';
-import {
-  type ConversionError,
-  type Result,
-  ok,
-} from '../../src/domain/models/result';
-import { MirrorDocApp } from '../../src/presentation/app';
-import { PreviewFontLoader } from '../../src/presentation/preview/preview-fonts';
-import { PreviewImageUrls } from '../../src/presentation/preview/preview-image-urls';
-import { PreviewRenderer } from '../../src/presentation/preview/preview-renderer';
-import { MemoryPreferences } from './memory-preferences';
+} from '@application/prepare-document';
+import type { ExportResult } from '@domain/contracts/export-result';
+import { fidelityWarning } from '@domain/fidelity/fidelity-warnings';
+import { type ConversionError, type Result, ok } from '@domain/models/result';
+import { MirrorDocApp } from '@presentation/app';
+import { PreviewFontLoader } from '@presentation/preview/preview-fonts';
+import { PreviewImageUrls } from '@presentation/preview/preview-image-urls';
+import { PreviewRenderer } from '@presentation/preview/preview-renderer';
+import { MemoryPreferences } from '@tests/presentation/memory-preferences';
 
 // Prepara el documento con un "parser" trivial: cada línea es un párrafo.
 const prepare = {

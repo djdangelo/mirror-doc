@@ -1,24 +1,21 @@
-import type {
-  FontFamilyId,
-  PageSizeId,
-} from '../../domain/models/export-options';
-import type { HeadingLevel } from '../../domain/models/document-ast';
-import { BODY_FONTS, MONO_FONT } from '../../shared/theme/font-catalog';
-import { PAGE_MARGIN_MM, PAGE_SIZES } from '../../shared/theme/page-sizes';
-import { theme } from '../../shared/theme/tokens';
-import { previewFontStack } from './preview-fonts';
+import type { FontFamilyId, PageSizeId } from '@domain/models/export-options';
+import { BODY_FONTS, MONO_FONT } from '@shared/constants/font-catalog';
+import { PAGE_MARGIN_MM, PAGE_SIZES } from '@shared/constants/page-sizes';
+import { theme } from '@shared/constants/theme';
+import { previewFontStack } from '@presentation/preview/preview-fonts';
+import { HEADING_LEVELS } from '@domain/constants/document';
+import { CSS_UNITS, PERCENT_SCALE } from '@presentation/constants/preview';
 
 export interface PreviewThemeOptions {
   readonly fontFamily: FontFamilyId;
   readonly pageSize: PageSizeId;
 }
 
-const HEADING_LEVELS: readonly HeadingLevel[] = [1, 2, 3, 4, 5, 6];
-
-const pt = (value: number): string => `${String(value)}pt`;
-const mm = (value: number): string => `${String(value)}mm`;
-const percent = (ratio: number): string => `${String(ratio * 100)}%`;
-const em = (ratio: number): string => `${String(ratio)}em`;
+const pt = (value: number): string => `${String(value)}${CSS_UNITS.pt}`;
+const mm = (value: number): string => `${String(value)}${CSS_UNITS.mm}`;
+const percent = (ratio: number): string =>
+  `${String(ratio * PERCENT_SCALE)}${CSS_UNITS.percent}`;
+const em = (ratio: number): string => `${String(ratio)}${CSS_UNITS.em}`;
 
 const headingVariables = (): Record<string, string> =>
   Object.fromEntries(

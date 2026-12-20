@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { StaticFontProvider } from '../../../src/infrastructure/fonts/static-font-provider';
-import type { HttpFetch } from '../../../src/infrastructure/http/fetch-bytes';
-import { PUBLIC_BASE_URL as BASE_URL, publicFile } from '../public-fonts';
-import { format4Subtable, trueTypeFont } from './truetype-builder';
+import { StaticFontProvider } from '@infrastructure/fonts/static-font-provider';
+import type { HttpFetch } from '@infrastructure/http/fetch-bytes';
+import {
+  PUBLIC_BASE_URL as BASE_URL,
+  publicFile,
+} from '@tests/infrastructure/public-fonts';
+import {
+  format4Subtable,
+  trueTypeFont,
+} from '@tests/infrastructure/fonts/truetype-builder';
 
 // Sirve las TTF de public/ y cuenta las peticiones por ruta.
 class PublicFolderFetch {

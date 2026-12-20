@@ -1,5 +1,5 @@
-import type { FidelityWarning } from '../fidelity/fidelity-warnings';
-import type { ExportFormat } from '../models/export-options';
+import type { FidelityWarning } from '@domain/fidelity/fidelity-warnings';
+import type { ExportFormat } from '@domain/models/export-options';
 
 export interface ExportResult {
   readonly format: ExportFormat;

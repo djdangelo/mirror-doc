@@ -1,7 +1,11 @@
-import type { ResolvedImage } from '../../../../domain/contracts/image-resolver';
-import type { FontRef } from './draw-commands';
-import { type Piece, type TextStyle, faceOf } from './inline-pieces';
-import type { TextMeasurer } from './text-measurer';
+import type { ResolvedImage } from '@domain/contracts/image-resolver';
+import type { FontRef } from '@infrastructure/exporters/pdf/layout/draw-commands';
+import {
+  type Piece,
+  type TextStyle,
+  faceOf,
+} from '@infrastructure/exporters/pdf/layout/inline-pieces';
+import type { TextMeasurer } from '@infrastructure/exporters/pdf/layout/text-measurer';
 
 export type PlacedItem =
   | {

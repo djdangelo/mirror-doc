@@ -1,9 +1,9 @@
 // Acceso a las TTF de public/ desde los tests, sin red.
 import { readFileSync } from 'node:fs';
-import type { FontSet } from '../../src/domain/contracts/font-provider';
-import type { FontFamilyId } from '../../src/domain/models/export-options';
-import { StaticFontProvider } from '../../src/infrastructure/fonts/static-font-provider';
-import type { HttpFetch } from '../../src/infrastructure/http/fetch-bytes';
+import type { FontSet } from '@domain/contracts/font-provider';
+import type { FontFamilyId } from '@domain/models/export-options';
+import { StaticFontProvider } from '@infrastructure/fonts/static-font-provider';
+import type { HttpFetch } from '@infrastructure/http/fetch-bytes';
 
 export const PUBLIC_BASE_URL = 'https://app.test/';
 

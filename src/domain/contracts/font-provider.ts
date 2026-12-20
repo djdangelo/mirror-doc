@@ -1,5 +1,5 @@
-import type { FontFamilyId } from '../models/export-options';
-import type { ConversionError, Result } from '../models/result';
+import type { FontFamilyId } from '@domain/models/export-options';
+import type { ConversionError, Result } from '@domain/models/result';
 
 export type FontFaceStyle = 'regular' | 'bold' | 'italic' | 'boldItalic';
 

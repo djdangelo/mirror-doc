@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { BlockNode } from '../../../src/domain/models/document-ast';
-import { RemarkMarkdownParser } from '../../../src/infrastructure/parsers/remark-markdown-parser';
+import type { BlockNode } from '@domain/models/document-ast';
+import { RemarkMarkdownParser } from '@infrastructure/parsers/remark-markdown-parser';
 
 const parser = new RemarkMarkdownParser();
 const parse = (markdown: string) => parser.parse(markdown);

@@ -1,21 +1,14 @@
-import type { FontFaceStyle } from '../../domain/contracts/font-provider';
-import type { FontFamilyId } from '../../domain/models/export-options';
+import type { FontFamilyId } from '@domain/models/export-options';
+import { type FontFamilyEntry, fontFilePath } from '@shared/theme/font-catalog';
 import {
   BODY_FONTS,
   FONT_FACE_STYLES,
-  type FontFamilyEntry,
   MONO_FONT,
-  fontFilePath,
-} from '../../shared/theme/font-catalog';
-
-const PREVIEW_FAMILY_PREFIX = 'mirror-doc';
-
-const FACE_DESCRIPTORS: Readonly<Record<FontFaceStyle, FontFaceDescriptors>> = {
-  regular: { weight: 'normal', style: 'normal' },
-  bold: { weight: 'bold', style: 'normal' },
-  italic: { weight: 'normal', style: 'italic' },
-  boldItalic: { weight: 'bold', style: 'italic' },
-};
+} from '@shared/constants/font-catalog';
+import {
+  PREVIEW_FAMILY_PREFIX,
+  FACE_DESCRIPTORS,
+} from '@presentation/constants/preview';
 
 export const previewFamilyName = (entry: FontFamilyEntry): string =>
   `${PREVIEW_FAMILY_PREFIX} ${entry.familyName}`;

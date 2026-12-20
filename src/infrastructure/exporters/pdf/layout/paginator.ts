@@ -1,6 +1,12 @@
-import { theme } from '../../../../shared/theme/tokens';
-import { type DrawCommand, translateCommands } from './draw-commands';
-import type { ContainerFrame, FlowUnit } from './flow';
+import { theme } from '@shared/constants/theme';
+import {
+  type DrawCommand,
+  translateCommands,
+} from '@infrastructure/exporters/pdf/layout/draw-commands';
+import type {
+  ContainerFrame,
+  FlowUnit,
+} from '@infrastructure/exporters/pdf/layout/flow';
 
 export interface PageFrame {
   readonly top: number;

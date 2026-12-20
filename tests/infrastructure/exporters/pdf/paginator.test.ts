@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import type { DrawCommand } from '../../../../src/infrastructure/exporters/pdf/layout/draw-commands';
+import type { DrawCommand } from '@infrastructure/exporters/pdf/layout/draw-commands';
 import type {
   ContainerFrame,
   FlowUnit,
-} from '../../../../src/infrastructure/exporters/pdf/layout/flow';
-import { paginate } from '../../../../src/infrastructure/exporters/pdf/layout/paginator';
+} from '@infrastructure/exporters/pdf/layout/flow';
+import { paginate } from '@infrastructure/exporters/pdf/layout/paginator';
 
 const page = { top: 10, height: 100 };
 

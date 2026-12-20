@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   classifyImageSource,
   parseDataUrl,
-} from '../../../src/infrastructure/images/image-source';
+} from '@infrastructure/images/image-source';
 
 describe('classifyImageSource', () => {
   it('recognizes data URLs', () => {

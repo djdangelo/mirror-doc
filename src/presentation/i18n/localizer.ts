@@ -1,5 +1,5 @@
-import type { Language } from './dictionary';
-import { Translator } from './translator';
+import type { Language } from '@presentation/i18n/dictionary';
+import { Translator } from '@presentation/i18n/translator';
 
 export type LocalizedUpdate = (translator: Translator) => void;
 

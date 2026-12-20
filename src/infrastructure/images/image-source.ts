@@ -1,3 +1,15 @@
+import {
+  DATA_URL_PREFIX,
+  REMOTE_URL_PREFIX,
+  PROTOCOL_RELATIVE_PREFIX,
+  FILE_URL_PREFIX,
+  QUERY_OR_FRAGMENT,
+  WHITESPACE_RUN,
+  BASE64_PARAMETER,
+  DEFAULT_DATA_URL_MIME_TYPE,
+  DATA_URL_SCHEME,
+} from '@infrastructure/constants/images';
+
 export type ImageLocation =
   | { readonly type: 'dataUrl'; readonly url: string }
   | { readonly type: 'remote'; readonly url: string }
@@ -7,15 +19,6 @@ export interface EncodedImage {
   readonly mimeType: string;
   readonly data: Uint8Array;
 }
-
-const DATA_URL_PREFIX = /^data:/i;
-const REMOTE_URL_PREFIX = /^https?:\/\//i;
-const PROTOCOL_RELATIVE_PREFIX = '//';
-const FILE_URL_PREFIX = /^file:\/\//i;
-const QUERY_OR_FRAGMENT = /[?#].*$/;
-const WHITESPACE = /\s/g;
-const BASE64_PARAMETER = 'base64';
-const DEFAULT_DATA_URL_MIME_TYPE = 'text/plain';
 
 const decodePercentEncoding = (value: string): string => {
   try {
@@ -45,7 +48,7 @@ export const classifyImageSource = (source: string): ImageLocation => {
 };
 
 const decodeBase64 = (payload: string): Uint8Array =>
-  Uint8Array.from(atob(payload.replace(WHITESPACE, '')), (character) =>
+  Uint8Array.from(atob(payload.replace(WHITESPACE_RUN, '')), (character) =>
     character.charCodeAt(0),
   );
 
@@ -60,7 +63,7 @@ export const parseDataUrl = (url: string): EncodedImage | undefined => {
     return undefined;
   }
   const parameters = url
-    .slice('data:'.length, separator)
+    .slice(DATA_URL_SCHEME.length, separator)
     .split(';')
     .map((parameter) => parameter.trim().toLowerCase());
   const isBase64 = parameters.at(-1) === BASE64_PARAMETER;

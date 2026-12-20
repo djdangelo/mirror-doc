@@ -10,8 +10,13 @@ import {
   TableRow,
   WidthType,
 } from 'docx';
-import type { HexColor } from '../../../shared/theme/tokens';
-import { borderEighths, docxColor, twips } from './docx-units';
+import type { HexColor } from '@shared/theme/tokens';
+import {
+  borderEighths,
+  docxColor,
+  twips,
+} from '@infrastructure/exporters/docx/docx-units';
+import { CELL_END_SPACER_PT, NO_BORDER } from '@infrastructure/constants/docx';
 
 export type BlockElement = Paragraph | Table;
 
@@ -36,10 +41,6 @@ export interface BoxOptions {
   readonly background?: HexColor;
   readonly children: readonly BlockElement[];
 }
-
-const CELL_END_SPACER_PT = 0.05;
-
-const NO_BORDER: IBorderOptions = { style: BorderStyle.NONE, size: 0 };
 
 export const spacerParagraph = (heightPt: number): Paragraph =>
   new Paragraph({

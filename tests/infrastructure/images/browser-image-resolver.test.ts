@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import type { SessionFile } from '../../../src/domain/contracts/image-resolver';
-import type { HttpFetch } from '../../../src/infrastructure/http/fetch-bytes';
-import { BrowserImageResolver } from '../../../src/infrastructure/images/browser-image-resolver';
-import { ImageNormalizer } from '../../../src/infrastructure/images/image-normalizer';
-import type { ImageTranscoder } from '../../../src/infrastructure/images/image-transcoder';
-import { gifBytes, jpegBytes, pngBytes, textBytes } from './image-bytes';
+import type { SessionFile } from '@domain/contracts/image-resolver';
+import type { HttpFetch } from '@infrastructure/http/fetch-bytes';
+import { BrowserImageResolver } from '@infrastructure/images/browser-image-resolver';
+import { ImageNormalizer } from '@infrastructure/images/image-normalizer';
+import type { ImageTranscoder } from '@infrastructure/images/image-transcoder';
+import {
+  gifBytes,
+  jpegBytes,
+  pngBytes,
+  textBytes,
+} from '@tests/infrastructure/images/image-bytes';
 
 // Transcodificador falso: registra lo que recibe y devuelve un PNG fijo (o nada).
 class FakeTranscoder implements ImageTranscoder {

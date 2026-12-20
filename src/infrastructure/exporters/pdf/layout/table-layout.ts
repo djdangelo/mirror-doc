@@ -1,19 +1,23 @@
-import type {
-  TableCell,
-  TableColumn,
-} from '../../../../domain/models/document-ast';
-import { theme } from '../../../../shared/theme/tokens';
-import type { DrawCommand } from './draw-commands';
-import type { FlowUnit } from './flow';
-import { baseTextStyle, inlinePieces } from './inline-pieces';
+import type { TableCell, TableColumn } from '@domain/models/document-ast';
+import { theme } from '@shared/constants/theme';
+import type { DrawCommand } from '@infrastructure/exporters/pdf/layout/draw-commands';
+import type { FlowUnit } from '@infrastructure/exporters/pdf/layout/flow';
+import {
+  baseTextStyle,
+  inlinePieces,
+} from '@infrastructure/exporters/pdf/layout/inline-pieces';
 import {
   type BlockContext,
   type LayoutEnvironment,
   pieceFrame,
   wrapPieces,
-} from './layout-context';
-import type { Line } from './line-breaker';
-import { lineHeightOf, renderLine } from './line-renderer';
+} from '@infrastructure/exporters/pdf/layout/layout-context';
+import type { Line } from '@infrastructure/exporters/pdf/layout/line-breaker';
+import {
+  lineHeightOf,
+  renderLine,
+} from '@infrastructure/exporters/pdf/layout/line-renderer';
+import { EMPTY_TABLE_CELL } from '@domain/constants/document';
 
 export interface TableNode {
   readonly columns: readonly TableColumn[];
@@ -27,8 +31,6 @@ interface Grid {
   readonly columnWidth: number;
   readonly cellWidth: number;
 }
-
-const EMPTY_CELL: TableCell = { children: [] };
 
 const sumHeights = (lines: readonly Line[]): number =>
   lines.reduce((total, line) => total + lineHeightOf(line), 0);
@@ -106,7 +108,12 @@ export class TableLayout {
     const limit = this.environment.pageContentHeight - 2 * paddingY;
     const chunks = Array.from({ length: grid.count }, (_, column) =>
       chunkLines(
-        this.cellLines(cells[column] ?? EMPTY_CELL, grid, context, isHeader),
+        this.cellLines(
+          cells[column] ?? EMPTY_TABLE_CELL,
+          grid,
+          context,
+          isHeader,
+        ),
         limit,
       ),
     );

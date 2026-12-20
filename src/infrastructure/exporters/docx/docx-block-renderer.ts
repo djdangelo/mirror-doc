@@ -1,7 +1,6 @@
 import {
   BorderStyle,
   CheckBox,
-  HeadingLevel as DocxHeadingLevel,
   LineRuleType,
   type NumberingDefinition,
   Paragraph,
@@ -10,25 +9,31 @@ import {
   type Table,
   TextRun,
 } from 'docx';
-import type { FontSet } from '../../../domain/contracts/font-provider';
+import type { FontSet } from '@domain/contracts/font-provider';
 import type {
   BlockNode,
-  HeadingLevel,
   InlineNode,
   ListItemNode,
-} from '../../../domain/models/document-ast';
-import { gapBetweenBlocks } from '../../../shared/theme/block-spacing';
-import { codeLines } from '../../../shared/theme/code-text';
+} from '@domain/models/document-ast';
+import { gapBetweenBlocks } from '@shared/theme/block-spacing';
+import { codeLines } from '@shared/theme/code-text';
+import { bulletShapeForDepth, inlineCodeSizePt } from '@shared/theme/tokens';
+import { theme } from '@shared/constants/theme';
 import {
-  bulletShapeForDepth,
-  inlineCodeSizePt,
-  theme,
-} from '../../../shared/theme/tokens';
-import { type BlockElement, boxTable, spacerParagraph } from './docx-box';
-import type { DocxInlineRenderer } from './docx-inline-renderer';
-import type { DocxListNumbering } from './docx-list-numbering';
-import type { DocxTableRenderer } from './docx-table-renderer';
-import { borderEighths, docxColor, halfPoints, twips } from './docx-units';
+  type BlockElement,
+  boxTable,
+  spacerParagraph,
+} from '@infrastructure/exporters/docx/docx-box';
+import type { DocxInlineRenderer } from '@infrastructure/exporters/docx/docx-inline-renderer';
+import type { DocxListNumbering } from '@infrastructure/exporters/docx/docx-list-numbering';
+import type { DocxTableRenderer } from '@infrastructure/exporters/docx/docx-table-renderer';
+import {
+  borderEighths,
+  docxColor,
+  halfPoints,
+  twips,
+} from '@infrastructure/exporters/docx/docx-units';
+import { HEADING_STYLES } from '@infrastructure/constants/docx';
 
 export interface BlockLayout {
   readonly depth: number;
@@ -46,15 +51,6 @@ export interface ParagraphLead {
 }
 
 type BlockOf<T extends BlockNode['type']> = Extract<BlockNode, { type: T }>;
-
-const HEADING_STYLES = {
-  1: DocxHeadingLevel.HEADING_1,
-  2: DocxHeadingLevel.HEADING_2,
-  3: DocxHeadingLevel.HEADING_3,
-  4: DocxHeadingLevel.HEADING_4,
-  5: DocxHeadingLevel.HEADING_5,
-  6: DocxHeadingLevel.HEADING_6,
-} as const satisfies Record<HeadingLevel, string>;
 
 const availableWidth = (layout: BlockLayout): number =>
   layout.boxWidthPt - layout.indentPt;

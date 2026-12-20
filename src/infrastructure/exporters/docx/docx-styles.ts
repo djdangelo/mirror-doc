@@ -4,16 +4,18 @@ import {
   type IStylesOptions,
   LineRuleType,
 } from 'docx';
-import type { FontSet } from '../../../domain/contracts/font-provider';
-import type { HeadingLevel } from '../../../domain/models/document-ast';
-import { theme } from '../../../shared/theme/tokens';
+import type { FontSet } from '@domain/contracts/font-provider';
+import type { HeadingLevel } from '@domain/models/document-ast';
+import { theme } from '@shared/constants/theme';
 import {
   autoLineSpacing,
   borderEighths,
   docxColor,
   halfPoints,
   twips,
-} from './docx-units';
+} from '@infrastructure/exporters/docx/docx-units';
+import { HEADING_LEVELS } from '@domain/constants/document';
+import { HEADING_STYLE_KEYS } from '@infrastructure/constants/docx';
 
 const headingStyle = (level: HeadingLevel): IBaseParagraphStyleOptions => {
   const style = theme.headings[level];
@@ -65,11 +67,11 @@ export const documentStyles = (fonts: FontSet): IStylesOptions => ({
         },
       },
     },
-    heading1: headingStyle(1),
-    heading2: headingStyle(2),
-    heading3: headingStyle(3),
-    heading4: headingStyle(4),
-    heading5: headingStyle(5),
-    heading6: headingStyle(6),
+    ...Object.fromEntries(
+      HEADING_LEVELS.map((level) => [
+        HEADING_STYLE_KEYS[level],
+        headingStyle(level),
+      ]),
+    ),
   },
 });

@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { readSupportedCodePoints } from '../../../src/infrastructure/fonts/truetype-cmap';
+import { readSupportedCodePoints } from '@infrastructure/fonts/truetype-cmap';
 import {
   format12Subtable,
   format4Subtable,
   trueTypeFont,
-} from './truetype-builder';
+} from '@tests/infrastructure/fonts/truetype-builder';
 
 const codePointsOf = (text: string): number[] =>
   Array.from(text, (character) => character.codePointAt(0) ?? -1);

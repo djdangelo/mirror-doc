@@ -1,10 +1,11 @@
-import type { HexColor } from '../../../shared/theme/tokens';
-import { ptToPx } from '../../../shared/theme/units';
-
-const TWIPS_PER_PT = 20;
-const HALF_POINTS_PER_PT = 2;
-const EIGHTHS_PER_PT = 8;
-const AUTO_LINE_UNIT = 240;
+import type { HexColor } from '@shared/theme/tokens';
+import { ptToPx } from '@shared/theme/units';
+import {
+  TWIPS_PER_PT,
+  HALF_POINTS_PER_PT,
+  EIGHTHS_PER_PT,
+  AUTO_LINE_UNIT,
+} from '@infrastructure/constants/docx';
 
 export const twips = (pt: number): number => Math.round(pt * TWIPS_PER_PT);
 

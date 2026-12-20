@@ -1,15 +1,12 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import type {
-  BlockNode,
-  DocumentModel,
-} from '../../../src/domain/models/document-ast';
-import { PreviewRenderer } from '../../../src/presentation/preview/preview-renderer';
+import type { BlockNode, DocumentModel } from '@domain/models/document-ast';
+import { PreviewRenderer } from '@presentation/preview/preview-renderer';
 import {
   applyPreviewTheme,
   previewThemeVariables,
-} from '../../../src/presentation/preview/preview-theme';
-import { theme } from '../../../src/shared/theme/tokens';
+} from '@presentation/preview/preview-theme';
+import { theme } from '@shared/constants/theme';
 
 const render = (
   blocks: readonly BlockNode[],
@@ -193,6 +190,8 @@ describe('preview theme', () => {
 
     const element = document.createElement('div');
     applyPreviewTheme(element, { fontFamily: 'lato', pageSize: 'a4' });
-    expect(element.style.getPropertyValue('--md-link')).toBe(theme.colors.link);
+    expect(element.style.getPropertyValue('--md-link')).toBe(
+      theme.colors.link,
+    );
   });
 });

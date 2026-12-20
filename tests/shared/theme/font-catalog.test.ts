@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  BODY_FONTS,
-  MONO_FONT,
-  fontFilePath,
-} from '../../../src/shared/theme/font-catalog';
+import { fontFilePath } from '@shared/theme/font-catalog';
+import { BODY_FONTS, MONO_FONT } from '@shared/constants/font-catalog';
 
 describe('fontFilePath', () => {
   it('builds kebab-case paths relative to the site root', () => {

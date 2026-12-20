@@ -1,8 +1,5 @@
 import { Buffer } from 'buffer';
-import type {
-  FontFaces,
-  FontSet,
-} from '../../../domain/contracts/font-provider';
+import type { FontFaces, FontSet } from '@domain/contracts/font-provider';
 
 const toBuffer = (data: Uint8Array): Buffer => Buffer.from(data);
 

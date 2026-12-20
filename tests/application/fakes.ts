@@ -2,30 +2,30 @@
 import type {
   DocumentExporter,
   ExportInput,
-} from '../../src/domain/contracts/document-exporter';
+} from '@domain/contracts/document-exporter';
 import type {
   FontFaces,
   FontProvider,
   FontSet,
-} from '../../src/domain/contracts/font-provider';
+} from '@domain/contracts/font-provider';
 import type {
   ImageResolution,
   ImageResolver,
   ResolvedImage,
-} from '../../src/domain/contracts/image-resolver';
+} from '@domain/contracts/image-resolver';
 import type {
   MarkdownParser,
   ParseResult,
-} from '../../src/domain/contracts/markdown-parser';
+} from '@domain/contracts/markdown-parser';
 import {
   type FidelityAnalyzer,
   type FidelityWarning,
   type GlyphCoverageAnalyzer,
   fidelityReport,
-} from '../../src/domain/fidelity/fidelity-warnings';
-import type { ExportFormat } from '../../src/domain/models/export-options';
-import type { ConversionError, Result } from '../../src/domain/models/result';
-import { ok } from '../../src/domain/models/result';
+} from '@domain/fidelity/fidelity-warnings';
+import type { ExportFormat } from '@domain/models/export-options';
+import type { ConversionError, Result } from '@domain/models/result';
+import { ok } from '@domain/models/result';
 
 export const pngImage: ResolvedImage = {
   mimeType: 'image/png',

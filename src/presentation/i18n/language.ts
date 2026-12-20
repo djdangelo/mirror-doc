@@ -1,9 +1,7 @@
-import type { PreferenceStore } from '../../domain/contracts/preference-store';
-import { LANGUAGES, type Language } from './dictionary';
-
-export const LANGUAGE_PREFERENCE_KEY = 'mirror-doc.language';
-
-const SPANISH_PREFIX = 'es';
+import type { PreferenceStore } from '@domain/contracts/preference-store';
+import { type Language } from '@presentation/i18n/dictionary';
+import { LANGUAGES, SPANISH_PREFIX } from '@presentation/constants/i18n';
+import { LANGUAGE_PREFERENCE_KEY } from '@presentation/constants/preferences';
 
 const isLanguage = (candidate: string): candidate is Language =>
   LANGUAGES.some((language) => language === candidate);

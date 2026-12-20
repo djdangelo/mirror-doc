@@ -1,19 +1,12 @@
-export const EXPORT_FORMATS = ['docx', 'pdf'] as const;
+import {
+  EXPORT_FORMATS,
+  PAGE_SIZE_IDS,
+  FONT_FAMILY_IDS,
+} from '@domain/constants/export-options';
 
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 
-export const PAGE_SIZE_IDS = ['a4', 'letter', 'legal'] as const;
-
 export type PageSizeId = (typeof PAGE_SIZE_IDS)[number];
-
-export const FONT_FAMILY_IDS = [
-  'liberation-sans',
-  'liberation-serif',
-  'roboto',
-  'open-sans',
-  'lato',
-  'merriweather',
-] as const;
 
 export type FontFamilyId = (typeof FONT_FAMILY_IDS)[number];
 

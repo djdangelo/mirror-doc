@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  type HttpFetch,
-  fetchBytes,
-} from '../../../src/infrastructure/http/fetch-bytes';
+import { type HttpFetch, fetchBytes } from '@infrastructure/http/fetch-bytes';
 
 const respondWith =
   (response: Response): HttpFetch =>

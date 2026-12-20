@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  mmToPt,
-  ptToMm,
-  ptToPx,
-  pxToPt,
-} from '../../../src/shared/theme/units';
+import { mmToPt, ptToMm, ptToPx, pxToPt } from '@shared/theme/units';
 
 describe('unit conversions', () => {
   it('converts one inch between units', () => {

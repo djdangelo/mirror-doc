@@ -1,4 +1,4 @@
-import type { InlineNode } from './document-ast';
+import type { InlineNode } from '@domain/models/document-ast';
 
 const inlineToText = (node: InlineNode): string => {
   switch (node.type) {

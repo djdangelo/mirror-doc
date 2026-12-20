@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { BlockNode } from '../../../src/domain/models/document-ast';
-import { gapBetweenBlocks } from '../../../src/shared/theme/block-spacing';
-import { theme } from '../../../src/shared/theme/tokens';
+import type { BlockNode } from '@domain/models/document-ast';
+import { gapBetweenBlocks } from '@shared/theme/block-spacing';
+import { theme } from '@shared/constants/theme';
 
 const paragraph: BlockNode = { type: 'paragraph', children: [] };
 const list: BlockNode = { type: 'list', ordered: false, items: [] };

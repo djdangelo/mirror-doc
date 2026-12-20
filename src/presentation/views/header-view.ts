@@ -1,9 +1,9 @@
-import { LANGUAGES, type Language } from '../i18n/dictionary';
-import type { Localizer } from '../i18n/localizer';
-import { createElement, fillSelect } from '../dom/create-element';
-import { UI } from './ui-classes';
-
-const APP_NAME = 'mirror-doc';
+import { type Language } from '@presentation/i18n/dictionary';
+import { LANGUAGES } from '@presentation/constants/i18n';
+import type { Localizer } from '@presentation/i18n/localizer';
+import { createElement, fillSelect } from '@presentation/dom/create-element';
+import { UI } from '@presentation/constants/ui-classes';
+import { APP_NAME } from '@presentation/constants/app';
 
 export const headerView = (
   document: Document,
@@ -11,12 +11,11 @@ export const headerView = (
   onLanguage: (language: Language) => void,
 ): HTMLElement => {
   const header = createElement(document, 'header', {
-    className:
-      'flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4',
+    className: UI.header,
   });
   const titles = createElement(document, 'div');
   const title = createElement(document, 'h1', {
-    className: 'text-2xl font-bold text-slate-900',
+    className: UI.appTitle,
     text: APP_NAME,
   });
   const tagline = createElement(document, 'p', { className: UI.hint });

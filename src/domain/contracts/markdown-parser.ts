@@ -1,5 +1,5 @@
-import type { FidelityWarning } from '../fidelity/fidelity-warnings';
-import type { DocumentModel } from '../models/document-ast';
+import type { FidelityWarning } from '@domain/fidelity/fidelity-warnings';
+import type { DocumentModel } from '@domain/models/document-ast';
 
 export interface ParseResult {
   readonly document: DocumentModel;

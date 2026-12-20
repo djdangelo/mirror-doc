@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { conversionError, err, ok } from '../../../src/domain/models/result';
+import { conversionError, err, ok } from '@domain/models/result';
 
 describe('result helpers', () => {
   it('builds success and failure values', () => {

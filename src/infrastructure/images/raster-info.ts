@@ -1,30 +1,36 @@
-import type { ResolvedImageMimeType } from '../../domain/contracts/image-resolver';
+import type { ResolvedImageMimeType } from '@domain/contracts/image-resolver';
+import {
+  PNG_SIGNATURE,
+  PNG_HEADER_CHUNK,
+  PNG_HEADER_CHUNK_OFFSET,
+  PNG_WIDTH_OFFSET,
+  PNG_HEIGHT_OFFSET,
+  PNG_MIN_LENGTH,
+  MARKER_PREFIX,
+  JPEG_START_OF_IMAGE,
+  JPEG_END_OF_IMAGE,
+  JPEG_START_OF_SCAN,
+  JPEG_TEMPORARY_MARKER,
+  JPEG_FIRST_RESTART,
+  JPEG_LAST_RESTART,
+  JPEG_FIRST_FRAME,
+  JPEG_LAST_FRAME,
+  JPEG_NON_FRAME_MARKERS,
+  JPEG_FRAME_HEIGHT_OFFSET,
+  JPEG_FRAME_WIDTH_OFFSET,
+  PNG_MIME_TYPE,
+  JPEG_MIME_TYPE,
+  JPEG_FIRST_SEGMENT_OFFSET,
+  JPEG_MARKER_SIZE,
+  JPEG_SEGMENT_HEADER_SIZE,
+  JPEG_SEGMENT_LENGTH_OFFSET,
+} from '@infrastructure/constants/images';
 
 export interface RasterInfo {
   readonly mimeType: ResolvedImageMimeType;
   readonly widthPx: number;
   readonly heightPx: number;
 }
-
-const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-const PNG_HEADER_CHUNK = 'IHDR';
-const PNG_HEADER_CHUNK_OFFSET = 12;
-const PNG_WIDTH_OFFSET = 16;
-const PNG_HEIGHT_OFFSET = 20;
-const PNG_MIN_LENGTH = PNG_HEIGHT_OFFSET + 4;
-
-const MARKER_PREFIX = 0xff;
-const JPEG_START_OF_IMAGE = 0xd8;
-const JPEG_END_OF_IMAGE = 0xd9;
-const JPEG_START_OF_SCAN = 0xda;
-const JPEG_TEMPORARY_MARKER = 0x01;
-const JPEG_FIRST_RESTART = 0xd0;
-const JPEG_LAST_RESTART = 0xd7;
-const JPEG_FIRST_FRAME = 0xc0;
-const JPEG_LAST_FRAME = 0xcf;
-const JPEG_NON_FRAME_MARKERS = new Set([0xc4, 0xc8, 0xcc]);
-const JPEG_FRAME_HEIGHT_OFFSET = 5;
-const JPEG_FRAME_WIDTH_OFFSET = 7;
 
 const viewOf = (data: Uint8Array): DataView =>
   new DataView(data.buffer, data.byteOffset, data.byteLength);
@@ -61,7 +67,7 @@ const readPngInfo = (data: Uint8Array): RasterInfo | undefined => {
   }
   const view = viewOf(data);
   return positiveSize(
-    'image/png',
+    PNG_MIME_TYPE,
     view.getUint32(PNG_WIDTH_OFFSET),
     view.getUint32(PNG_HEIGHT_OFFSET),
   );
@@ -79,8 +85,8 @@ const isFrameMarker = (marker: number): boolean =>
 
 const readJpegFrame = (data: Uint8Array): RasterInfo | undefined => {
   const view = viewOf(data);
-  let position = 2;
-  while (position + 4 <= data.length) {
+  let position = JPEG_FIRST_SEGMENT_OFFSET;
+  while (position + JPEG_SEGMENT_HEADER_SIZE <= data.length) {
     if (view.getUint8(position) !== MARKER_PREFIX) {
       return undefined;
     }
@@ -88,17 +94,19 @@ const readJpegFrame = (data: Uint8Array): RasterInfo | undefined => {
     if (marker === MARKER_PREFIX) {
       position += 1;
     } else if (isStandaloneMarker(marker)) {
-      position += 2;
+      position += JPEG_MARKER_SIZE;
     } else if (marker === JPEG_END_OF_IMAGE || marker === JPEG_START_OF_SCAN) {
       return undefined;
     } else if (isFrameMarker(marker)) {
       return positiveSize(
-        'image/jpeg',
+        JPEG_MIME_TYPE,
         view.getUint16(position + JPEG_FRAME_WIDTH_OFFSET),
         view.getUint16(position + JPEG_FRAME_HEIGHT_OFFSET),
       );
     } else {
-      position += 2 + view.getUint16(position + 2);
+      position +=
+        JPEG_MARKER_SIZE +
+        view.getUint16(position + JPEG_SEGMENT_LENGTH_OFFSET);
     }
   }
   return undefined;

@@ -1,12 +1,12 @@
 import { zlibSync } from 'fflate';
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { FontSet } from '../../../../src/domain/contracts/font-provider';
-import type { ResolvedImage } from '../../../../src/domain/contracts/image-resolver';
-import type { DocumentModel } from '../../../../src/domain/models/document-ast';
-import type { ExportOptions } from '../../../../src/domain/models/export-options';
-import { PdfExporter } from '../../../../src/infrastructure/exporters/pdf/pdf-exporter';
-import { decodablePngBytes } from '../../images/image-bytes';
-import { loadPublicFontSet } from '../../public-fonts';
+import type { FontSet } from '@domain/contracts/font-provider';
+import type { ResolvedImage } from '@domain/contracts/image-resolver';
+import type { DocumentModel } from '@domain/models/document-ast';
+import type { ExportOptions } from '@domain/models/export-options';
+import { PdfExporter } from '@infrastructure/exporters/pdf/pdf-exporter';
+import { decodablePngBytes } from '@tests/infrastructure/images/image-bytes';
+import { loadPublicFontSet } from '@tests/infrastructure/public-fonts';
 
 const options: ExportOptions = {
   format: 'pdf',

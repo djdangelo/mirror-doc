@@ -1,5 +1,5 @@
-import type { DocumentModel } from '../domain/models/document-ast';
-import { visitDocument } from '../domain/models/document-visitor';
+import type { DocumentModel } from '@domain/models/document-ast';
+import { visitDocument } from '@domain/models/document-visitor';
 
 export const collectImageSources = (
   document: DocumentModel,

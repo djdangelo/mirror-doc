@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { BrowserDownloadService } from '../../../src/infrastructure/exporters/browser-download-service';
+import { BrowserDownloadService } from '@infrastructure/exporters/browser-download-service';
 
 describe('BrowserDownloadService', () => {
   afterEach(() => {

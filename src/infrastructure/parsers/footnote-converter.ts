@@ -1,7 +1,7 @@
 import type { FootnoteDefinition as MdastFootnoteDefinition } from 'mdast';
-import type { FootnoteDefinition } from '../../domain/models/document-ast';
-import { convertBlocks } from './block-converter';
-import type { ConversionContext } from './conversion-context';
+import type { FootnoteDefinition } from '@domain/models/document-ast';
+import { convertBlocks } from '@infrastructure/parsers/block-converter';
+import type { ConversionContext } from '@infrastructure/parsers/conversion-context';
 
 export const convertFootnotes = (
   definitions: ReadonlyMap<string, MdastFootnoteDefinition>,

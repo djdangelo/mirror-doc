@@ -1,4 +1,4 @@
-import type { FidelityWarning } from '../../domain/fidelity/fidelity-warnings';
+import type { FidelityWarning } from '@domain/fidelity/fidelity-warnings';
 
 export class WarningCollector {
   private readonly items: FidelityWarning[] = [];

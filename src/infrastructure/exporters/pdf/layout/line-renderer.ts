@@ -1,7 +1,11 @@
-import { theme } from '../../../../shared/theme/tokens';
-import type { DrawCommand } from './draw-commands';
-import { type Line, type PlacedItem, fontOf } from './line-breaker';
-import type { TextMeasurer } from './text-measurer';
+import { theme } from '@shared/constants/theme';
+import type { DrawCommand } from '@infrastructure/exporters/pdf/layout/draw-commands';
+import {
+  type Line,
+  type PlacedItem,
+  fontOf,
+} from '@infrastructure/exporters/pdf/layout/line-breaker';
+import type { TextMeasurer } from '@infrastructure/exporters/pdf/layout/text-measurer';
 
 type PlacedText = Extract<PlacedItem, { type: 'text' }>;
 type PlacedImage = Extract<PlacedItem, { type: 'image' }>;

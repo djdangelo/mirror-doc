@@ -1,40 +1,43 @@
 import type {
   ConvertMarkdownRequest,
   ConvertMarkdownUseCase,
-} from '../application/convert-markdown-use-case';
+} from '@application/convert-markdown-use-case';
 import type {
   PrepareDocumentRequest,
   PrepareDocumentUseCase,
-} from '../application/prepare-document';
-import type { FileDownloader } from '../domain/contracts/file-downloader';
-import type { SessionFile } from '../domain/contracts/image-resolver';
-import type { PreferenceStore } from '../domain/contracts/preference-store';
-import type { SourceFileReader } from '../domain/contracts/source-file-reader';
-import type { ExportOptions } from '../domain/models/export-options';
-import { createElement } from './dom/create-element';
-import { Debouncer, type Timers } from './debouncer';
-import type { Language } from './i18n/dictionary';
-import { initialLanguage, saveLanguage } from './i18n/language';
-import { Localizer } from './i18n/localizer';
+} from '@application/prepare-document';
+import type { FileDownloader } from '@domain/contracts/file-downloader';
+import type { SessionFile } from '@domain/contracts/image-resolver';
+import type { PreferenceStore } from '@domain/contracts/preference-store';
+import type { SourceFileReader } from '@domain/contracts/source-file-reader';
+import type { ExportOptions } from '@domain/models/export-options';
+import { createElement } from '@presentation/dom/create-element';
+import { Debouncer, type Timers } from '@presentation/debouncer';
+import type { Language } from '@presentation/i18n/dictionary';
+import { initialLanguage, saveLanguage } from '@presentation/i18n/language';
+import { Localizer } from '@presentation/i18n/localizer';
 import {
   loadExportOptions,
   saveExportOptions,
-} from './preferences/export-preferences';
-import { listenForDroppedFiles } from './session/drop-zone';
+} from '@presentation/preferences/export-preferences';
+import { listenForDroppedFiles } from '@presentation/session/drop-zone';
 import {
   type PickedFile,
   mergeSessionFiles,
   readPickedFiles,
-} from './session/picked-files';
-import { editorView } from './views/editor-view';
-import { headerView } from './views/header-view';
-import { optionsView } from './views/options-view';
-import { type PreviewDependencies, previewView } from './views/preview-view';
-import { sourceView } from './views/source-view';
-import { statusView } from './views/status-view';
-import { warningsView } from './views/warnings-view';
-
-const PREVIEW_DELAY_MS = 250;
+} from '@presentation/session/picked-files';
+import { editorView } from '@presentation/views/editor-view';
+import { headerView } from '@presentation/views/header-view';
+import { optionsView } from '@presentation/views/options-view';
+import {
+  type PreviewDependencies,
+  previewView,
+} from '@presentation/views/preview-view';
+import { sourceView } from '@presentation/views/source-view';
+import { statusView } from '@presentation/views/status-view';
+import { warningsView } from '@presentation/views/warnings-view';
+import { PREVIEW_DELAY_MS } from '@presentation/constants/app';
+import { UI } from '@presentation/constants/ui-classes';
 
 export interface AppDependencies {
   readonly document: Document;
@@ -108,22 +111,22 @@ export class MirrorDocApp {
       this.onLanguage(language);
     });
     const main = createElement(document, 'main', {
-      className: 'flex flex-1 flex-col gap-4 p-6',
+      className: UI.main,
     });
     const toolbar = createElement(document, 'div', {
-      className: 'flex flex-wrap items-end justify-between gap-4',
+      className: UI.toolbar,
     });
     toolbar.append(this.source.element, this.options.element);
     const columns = createElement(document, 'div', {
-      className: 'grid flex-1 gap-6 lg:grid-cols-2',
+      className: UI.columns,
     });
     const left = createElement(document, 'div', {
-      className: 'flex min-h-0 flex-col gap-4',
+      className: UI.column,
     });
     left.append(this.editor.element, this.warnings.element);
     columns.append(left, this.preview.element);
     main.append(toolbar, this.status.element, columns);
-    root.className = 'flex min-h-screen flex-col bg-slate-50';
+    root.className = UI.appRoot;
     root.replaceChildren(header, main);
     listenForDroppedFiles(document, (files) => void this.onFiles(files));
     void this.refreshPreview();

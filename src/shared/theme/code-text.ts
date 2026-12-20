@@ -1,7 +1,5 @@
-import { theme } from './tokens';
-
-const LINE_ENDING = /\r?\n/;
-const TAB = '\t';
+import { theme } from '@shared/constants/theme';
+import { LINE_ENDING, TAB } from '@shared/constants/text';
 
 export const expandTabs = (line: string): string => {
   let expanded = '';

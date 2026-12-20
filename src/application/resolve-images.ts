@@ -2,11 +2,11 @@ import type {
   ImageResolver,
   ResolvedImage,
   SessionFile,
-} from '../domain/contracts/image-resolver';
+} from '@domain/contracts/image-resolver';
 import {
   type FidelityWarning,
   fidelityWarning,
-} from '../domain/fidelity/fidelity-warnings';
+} from '@domain/fidelity/fidelity-warnings';
 
 export interface ResolvedImages {
   readonly images: ReadonlyMap<string, ResolvedImage>;

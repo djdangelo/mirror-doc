@@ -1,10 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type {
-  BlockNode,
-  DocumentModel,
-} from '../../../src/domain/models/document-ast';
-import type { ExportOptions } from '../../../src/domain/models/export-options';
-import { StructuralFidelityAnalyzer } from '../../../src/infrastructure/fidelity/structural-fidelity-analyzer';
+import type { BlockNode, DocumentModel } from '@domain/models/document-ast';
+import type { ExportOptions } from '@domain/models/export-options';
+import { StructuralFidelityAnalyzer } from '@infrastructure/fidelity/structural-fidelity-analyzer';
 
 const analyzer = new StructuralFidelityAnalyzer();
 const options: ExportOptions = {

@@ -1,18 +1,15 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { ResolvedImage } from '../../../../src/domain/contracts/image-resolver';
-import type {
-  BlockNode,
-  DocumentModel,
-} from '../../../../src/domain/models/document-ast';
+import type { ResolvedImage } from '@domain/contracts/image-resolver';
+import type { BlockNode, DocumentModel } from '@domain/models/document-ast';
 import {
   type PdfLayout,
   layoutDocument,
-} from '../../../../src/infrastructure/exporters/pdf/layout/document-layout';
-import type { DrawCommand } from '../../../../src/infrastructure/exporters/pdf/layout/draw-commands';
-import type { TextMeasurer } from '../../../../src/infrastructure/exporters/pdf/layout/text-measurer';
-import { contentArea } from '../../../../src/shared/theme/page-sizes';
-import { theme } from '../../../../src/shared/theme/tokens';
-import { realMeasurer } from './real-measurer';
+} from '@infrastructure/exporters/pdf/layout/document-layout';
+import type { DrawCommand } from '@infrastructure/exporters/pdf/layout/draw-commands';
+import type { TextMeasurer } from '@infrastructure/exporters/pdf/layout/text-measurer';
+import { contentArea } from '@shared/theme/page-sizes';
+import { theme } from '@shared/constants/theme';
+import { realMeasurer } from '@tests/infrastructure/exporters/pdf/real-measurer';
 
 let measurer: TextMeasurer;
 

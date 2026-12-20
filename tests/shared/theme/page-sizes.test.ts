@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contentArea } from '../../../src/shared/theme/page-sizes';
+import { contentArea } from '@shared/theme/page-sizes';
 
 describe('contentArea', () => {
   it('subtracts 2.54 cm margins on every side', () => {

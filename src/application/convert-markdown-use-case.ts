@@ -1,20 +1,20 @@
-import type { DocumentExporter } from '../domain/contracts/document-exporter';
-import type { ExportResult } from '../domain/contracts/export-result';
-import type { FontProvider } from '../domain/contracts/font-provider';
-import type { GlyphCoverageAnalyzer } from '../domain/fidelity/fidelity-warnings';
+import type { DocumentExporter } from '@domain/contracts/document-exporter';
+import type { ExportResult } from '@domain/contracts/export-result';
+import type { FontProvider } from '@domain/contracts/font-provider';
+import type { GlyphCoverageAnalyzer } from '@domain/fidelity/fidelity-warnings';
 import {
   type ConversionError,
   type Result,
   conversionError,
   err,
   ok,
-} from '../domain/models/result';
-import { exportFileName } from './export-file-name';
+} from '@domain/models/result';
+import { exportFileName } from '@application/export-file-name';
 import {
   type PrepareDocumentDependencies,
   type PrepareDocumentRequest,
   PrepareDocumentUseCase,
-} from './prepare-document';
+} from '@application/prepare-document';
 
 export interface ConvertMarkdownRequest extends PrepareDocumentRequest {
   readonly sourceFileName?: string;

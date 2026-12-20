@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { nestedIndentPt } from '../../../src/shared/theme/nesting';
-import { theme } from '../../../src/shared/theme/tokens';
+import { nestedIndentPt } from '@shared/theme/nesting';
+import { theme } from '@shared/constants/theme';
 
 describe('nestedIndentPt', () => {
   it('adds the indent of each container kind', () => {

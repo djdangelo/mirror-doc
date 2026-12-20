@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { inlineToPlainText } from '../../../src/domain/models/inline-text';
-import { isNavigableHref } from '../../../src/domain/models/link-target';
+import { inlineToPlainText } from '@domain/models/inline-text';
+import { isNavigableHref } from '@domain/models/link-target';
 
 describe('inlineToPlainText', () => {
   it('flattens nested inline nodes', () => {

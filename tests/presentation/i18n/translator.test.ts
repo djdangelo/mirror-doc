@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { fidelityWarning } from '../../../src/domain/fidelity/fidelity-warnings';
-import { en } from '../../../src/presentation/i18n/en';
-import { es } from '../../../src/presentation/i18n/es';
-import { Translator } from '../../../src/presentation/i18n/translator';
+import { fidelityWarning } from '@domain/fidelity/fidelity-warnings';
+import { en } from '@presentation/i18n/en';
+import { es } from '@presentation/i18n/es';
+import { Translator } from '@presentation/i18n/translator';
 
 const placeholders = (text: string): string[] =>
   [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1] ?? '').sort();

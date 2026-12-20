@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   fidelityReport,
   fidelityWarning,
-} from '../../../src/domain/fidelity/fidelity-warnings';
+} from '@domain/fidelity/fidelity-warnings';
 
 describe('fidelity helpers', () => {
   it('omits an absent reference', () => {

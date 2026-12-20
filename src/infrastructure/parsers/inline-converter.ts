@@ -5,12 +5,11 @@ import type {
   LinkReference,
   PhrasingContent,
 } from 'mdast';
-import { fidelityWarning } from '../../domain/fidelity/fidelity-warnings';
-import type { InlineNode } from '../../domain/models/document-ast';
-import type { ConversionContext } from './conversion-context';
-import { isLineBreakTag } from './raw-html';
-
-const SOFT_LINE_BREAK = /\n/g;
+import { fidelityWarning } from '@domain/fidelity/fidelity-warnings';
+import type { InlineNode } from '@domain/models/document-ast';
+import type { ConversionContext } from '@infrastructure/parsers/conversion-context';
+import { isLineBreakTag } from '@infrastructure/parsers/raw-html';
+import { SOFT_LINE_BREAK } from '@infrastructure/constants/parsers';
 
 export const convertPhrasing = (
   nodes: readonly PhrasingContent[],

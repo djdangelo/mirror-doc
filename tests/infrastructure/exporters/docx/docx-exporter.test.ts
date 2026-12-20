@@ -1,13 +1,13 @@
 import { strFromU8, unzipSync } from 'fflate';
 import { Packer } from 'docx';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import type { ResolvedImage } from '../../../../src/domain/contracts/image-resolver';
-import type { FontSet } from '../../../../src/domain/contracts/font-provider';
-import type { DocumentModel } from '../../../../src/domain/models/document-ast';
-import type { ExportOptions } from '../../../../src/domain/models/export-options';
-import { DocxExporter } from '../../../../src/infrastructure/exporters/docx/docx-exporter';
-import { pngBytes } from '../../images/image-bytes';
-import { loadPublicFontSet } from '../../public-fonts';
+import type { ResolvedImage } from '@domain/contracts/image-resolver';
+import type { FontSet } from '@domain/contracts/font-provider';
+import type { DocumentModel } from '@domain/models/document-ast';
+import type { ExportOptions } from '@domain/models/export-options';
+import { DocxExporter } from '@infrastructure/exporters/docx/docx-exporter';
+import { pngBytes } from '@tests/infrastructure/images/image-bytes';
+import { loadPublicFontSet } from '@tests/infrastructure/public-fonts';
 
 const options: ExportOptions = {
   format: 'docx',

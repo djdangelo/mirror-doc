@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { ResolvedImage } from '../../../src/domain/contracts/image-resolver';
-import { PreviewImageUrls } from '../../../src/presentation/preview/preview-image-urls';
+import type { ResolvedImage } from '@domain/contracts/image-resolver';
+import { PreviewImageUrls } from '@presentation/preview/preview-image-urls';
 
 const image = (): ResolvedImage => ({
   mimeType: 'image/png',

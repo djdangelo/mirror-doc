@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import type { SourceFileReader } from '../../../src/domain/contracts/source-file-reader';
-import { conversionError, err, ok } from '../../../src/domain/models/result';
+import type { SourceFileReader } from '@domain/contracts/source-file-reader';
+import { conversionError, err, ok } from '@domain/models/result';
 import {
   mergeSessionFiles,
   readPickedFiles,
-} from '../../../src/presentation/session/picked-files';
+} from '@presentation/session/picked-files';
 
 const reader: SourceFileReader = {
   readText: async (file) => ok(await file.text()),

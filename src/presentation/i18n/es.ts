@@ -1,4 +1,4 @@
-import type { Dictionary } from './dictionary';
+import type { Dictionary } from '@presentation/i18n/dictionary';
 
 export const es: Dictionary = {
   'app.tagline': 'Convierte Markdown a Word y PDF sin salir del navegador.',

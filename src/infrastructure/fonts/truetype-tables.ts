@@ -1,17 +1,19 @@
-const TABLE_COUNT_OFFSET = 4;
-const TABLE_DIRECTORY_OFFSET = 12;
-const TABLE_RECORD_SIZE = 16;
-const TABLE_OFFSET_FIELD = 8;
+import {
+  TABLE_COUNT_OFFSET,
+  TABLE_DIRECTORY_OFFSET,
+  TABLE_RECORD_SIZE,
+  TABLE_OFFSET_FIELD,
+  TAG_LENGTH,
+} from '@infrastructure/constants/truetype';
 
 export const fontView = (font: Uint8Array): DataView =>
   new DataView(font.buffer, font.byteOffset, font.byteLength);
 
 const readTag = (view: DataView, offset: number): string =>
   String.fromCharCode(
-    view.getUint8(offset),
-    view.getUint8(offset + 1),
-    view.getUint8(offset + 2),
-    view.getUint8(offset + 3),
+    ...Array.from({ length: TAG_LENGTH }, (_, index) =>
+      view.getUint8(offset + index),
+    ),
   );
 
 export const findTable = (view: DataView, tag: string): number | undefined => {

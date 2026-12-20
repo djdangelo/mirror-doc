@@ -1,6 +1,8 @@
-import type { FileDownloader } from '../../domain/contracts/file-downloader';
-
-const REVOKE_DELAY_MS = 60_000;
+import type { FileDownloader } from '@domain/contracts/file-downloader';
+import {
+  REVOKE_DELAY_MS,
+  DOWNLOAD_LINK_REL,
+} from '@infrastructure/constants/browser';
 
 export class BrowserDownloadService implements FileDownloader {
   constructor(private readonly document: Document) {}
@@ -10,7 +12,7 @@ export class BrowserDownloadService implements FileDownloader {
     const anchor = this.document.createElement('a');
     anchor.href = url;
     anchor.download = fileName;
-    anchor.rel = 'noopener';
+    anchor.rel = DOWNLOAD_LINK_REL;
     anchor.hidden = true;
     this.document.body.append(anchor);
     anchor.click();

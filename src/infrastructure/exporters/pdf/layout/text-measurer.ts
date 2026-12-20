@@ -1,6 +1,9 @@
-import type { FontFaceStyle } from '../../../../domain/contracts/font-provider';
-import type { FontMetrics } from '../../../fonts/truetype-metrics';
-import type { FontRef, FontRole } from './draw-commands';
+import type { FontFaceStyle } from '@domain/contracts/font-provider';
+import type { FontMetrics } from '@infrastructure/fonts/truetype-metrics';
+import type {
+  FontRef,
+  FontRole,
+} from '@infrastructure/exporters/pdf/layout/draw-commands';
 
 export type FaceMetrics = Readonly<Record<FontFaceStyle, FontMetrics>>;
 

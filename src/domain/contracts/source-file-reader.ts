@@ -1,4 +1,4 @@
-import type { ConversionError, Result } from '../models/result';
+import type { ConversionError, Result } from '@domain/models/result';
 
 export interface SourceFileReader {
   readText(file: Blob, name: string): Promise<Result<string, ConversionError>>;

@@ -1,12 +1,8 @@
-import type { FidelityIssueCode } from '../../domain/fidelity/fidelity-warnings';
-import type { NodeType } from '../../domain/models/document-ast';
-import type {
-  ExportFormat,
-  PageSizeId,
-} from '../../domain/models/export-options';
-import type { ConversionErrorCode } from '../../domain/models/result';
-
-export const LANGUAGES = ['es', 'en'] as const;
+import type { FidelityIssueCode } from '@domain/fidelity/fidelity-warnings';
+import type { NodeType } from '@domain/models/document-ast';
+import type { ExportFormat, PageSizeId } from '@domain/models/export-options';
+import type { ConversionErrorCode } from '@domain/models/result';
+import type { LANGUAGES } from '@presentation/constants/i18n';
 
 export type Language = (typeof LANGUAGES)[number];
 

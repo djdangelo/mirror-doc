@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { DocumentModel } from '../../../src/domain/models/document-ast';
-import { visitDocument } from '../../../src/domain/models/document-visitor';
+import type { DocumentModel } from '@domain/models/document-ast';
+import { visitDocument } from '@domain/models/document-visitor';
 
 describe('visitDocument', () => {
   it('visits blocks and inlines in document order, footnotes last', () => {

@@ -6,13 +6,18 @@ import {
   ShadingType,
   TextRun,
 } from 'docx';
-import type { FontSet } from '../../../domain/contracts/font-provider';
-import type { ResolvedImage } from '../../../domain/contracts/image-resolver';
-import type { InlineNode } from '../../../domain/models/document-ast';
-import { isNavigableHref } from '../../../domain/models/link-target';
-import { fitImage } from '../../../shared/theme/image-fit';
-import { inlineCodeSizePt, theme } from '../../../shared/theme/tokens';
-import { docxColor, halfPoints, pixels } from './docx-units';
+import type { FontSet } from '@domain/contracts/font-provider';
+import type { ResolvedImage } from '@domain/contracts/image-resolver';
+import type { InlineNode } from '@domain/models/document-ast';
+import { isNavigableHref } from '@domain/models/link-target';
+import { fitImage } from '@shared/theme/image-fit';
+import { inlineCodeSizePt } from '@shared/theme/tokens';
+import { theme } from '@shared/constants/theme';
+import {
+  docxColor,
+  halfPoints,
+  pixels,
+} from '@infrastructure/exporters/docx/docx-units';
 
 export interface InlineFrame {
   readonly sizePt: number;

@@ -1,8 +1,9 @@
-import type { SessionFile } from '../../domain/contracts/image-resolver';
-
-const PATH_SEPARATORS = /[\\/]/;
-const CURRENT_DIRECTORY = '.';
-const PARENT_DIRECTORY = '..';
+import type { SessionFile } from '@domain/contracts/image-resolver';
+import {
+  PATH_SEPARATORS,
+  CURRENT_DIRECTORY,
+  PARENT_DIRECTORY,
+} from '@infrastructure/constants/images';
 
 export const pathSegments = (path: string): readonly string[] => {
   const segments: string[] = [];

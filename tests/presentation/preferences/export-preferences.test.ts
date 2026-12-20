@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   loadExportOptions,
   saveExportOptions,
-} from '../../../src/presentation/preferences/export-preferences';
-import { MemoryPreferences } from '../memory-preferences';
+} from '@presentation/preferences/export-preferences';
+import { MemoryPreferences } from '@tests/presentation/memory-preferences';
 
 describe('export preferences', () => {
   it('defaults to PDF, A4 and Liberation Sans', () => {

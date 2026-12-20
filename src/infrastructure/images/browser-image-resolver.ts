@@ -3,13 +3,15 @@ import type {
   ImageResolution,
   ImageResolver,
   SessionFile,
-} from '../../domain/contracts/image-resolver';
-import { type HttpFetch, fetchBytes } from '../http/fetch-bytes';
-import type { ImageNormalizer } from './image-normalizer';
-import { classifyImageSource, parseDataUrl } from './image-source';
-import { findSessionFile } from './session-file-lookup';
-
-const REMOTE_IMAGE_TIMEOUT_MS = 10_000;
+} from '@domain/contracts/image-resolver';
+import { type HttpFetch, fetchBytes } from '@infrastructure/http/fetch-bytes';
+import type { ImageNormalizer } from '@infrastructure/images/image-normalizer';
+import {
+  classifyImageSource,
+  parseDataUrl,
+} from '@infrastructure/images/image-source';
+import { findSessionFile } from '@infrastructure/images/session-file-lookup';
+import { REMOTE_IMAGE_TIMEOUT_MS } from '@infrastructure/constants/images';
 
 const failed = (code: ImageFailureCode): ImageResolution => ({
   status: 'failed',

@@ -1,6 +1,6 @@
-import type { FontFaceStyle } from '../../../../domain/contracts/font-provider';
-import type { ResolvedImage } from '../../../../domain/contracts/image-resolver';
-import type { HexColor } from '../../../../shared/theme/tokens';
+import type { FontFaceStyle } from '@domain/contracts/font-provider';
+import type { ResolvedImage } from '@domain/contracts/image-resolver';
+import type { HexColor } from '@shared/theme/tokens';
 
 export type FontRole = 'body' | 'mono';
 

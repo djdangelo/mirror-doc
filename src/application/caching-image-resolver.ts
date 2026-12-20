@@ -2,7 +2,7 @@ import type {
   ImageResolution,
   ImageResolver,
   SessionFile,
-} from '../domain/contracts/image-resolver';
+} from '@domain/contracts/image-resolver';
 
 export class CachingImageResolver implements ImageResolver {
   private cache = new Map<string, Promise<ImageResolution>>();

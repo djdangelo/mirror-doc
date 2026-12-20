@@ -1,7 +1,6 @@
-import { pickedFromList } from './browser-picked-files';
-import type { PickedFile } from './picked-files';
-
-const FILES_TYPE = 'Files';
+import { pickedFromList } from '@presentation/session/browser-picked-files';
+import type { PickedFile } from '@presentation/session/picked-files';
+import { FILES_TYPE } from '@presentation/constants/session';
 
 const carriesFiles = (event: DragEvent): boolean =>
   event.dataTransfer?.types.includes(FILES_TYPE) ?? false;

@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   type ConvertMarkdownDependencies,
   ConvertMarkdownUseCase,
-} from '../../src/application/convert-markdown-use-case';
-import type { ParseResult } from '../../src/domain/contracts/markdown-parser';
-import { fidelityWarning } from '../../src/domain/fidelity/fidelity-warnings';
-import type { ExportOptions } from '../../src/domain/models/export-options';
-import { err, ok } from '../../src/domain/models/result';
+} from '@application/convert-markdown-use-case';
+import type { ParseResult } from '@domain/contracts/markdown-parser';
+import { fidelityWarning } from '@domain/fidelity/fidelity-warnings';
+import type { ExportOptions } from '@domain/models/export-options';
+import { err, ok } from '@domain/models/result';
 import {
   MapImageResolver,
   RecordingExporter,
@@ -16,7 +16,7 @@ import {
   fixedParser,
   fontSet,
   pngImage,
-} from './fakes';
+} from '@tests/application/fakes';
 
 const parsed: ParseResult = {
   document: {

@@ -1,17 +1,19 @@
 import {
-  EXPORT_FORMATS,
   type ExportOptions,
-  FONT_FAMILY_IDS,
-  PAGE_SIZE_IDS,
   isExportFormat,
   isFontFamilyId,
   isPageSizeId,
-} from '../../domain/models/export-options';
-import { BODY_FONTS } from '../../shared/theme/font-catalog';
-import type { Localizer } from '../i18n/localizer';
-import type { MessageKey } from '../i18n/dictionary';
-import { createElement, fillSelect } from '../dom/create-element';
-import { UI } from './ui-classes';
+} from '@domain/models/export-options';
+import {
+  EXPORT_FORMATS,
+  FONT_FAMILY_IDS,
+  PAGE_SIZE_IDS,
+} from '@domain/constants/export-options';
+import { BODY_FONTS } from '@shared/constants/font-catalog';
+import type { Localizer } from '@presentation/i18n/localizer';
+import type { MessageKey } from '@presentation/i18n/dictionary';
+import { createElement, fillSelect } from '@presentation/dom/create-element';
+import { UI } from '@presentation/constants/ui-classes';
 
 export interface OptionsViewEvents {
   readonly onOptions: (options: ExportOptions) => void;
@@ -108,7 +110,7 @@ export const optionsView = (
   });
 
   const element = createElement(document, 'div', {
-    className: 'flex flex-wrap items-end gap-3',
+    className: UI.optionsBar,
   });
   element.append(
     labelled(document, localizer, 'options.format', format),

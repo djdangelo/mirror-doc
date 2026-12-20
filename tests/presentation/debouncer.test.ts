@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Debouncer, type Timers } from '../../src/presentation/debouncer';
+import { Debouncer, type Timers } from '@presentation/debouncer';
 
 class ManualTimers implements Timers {
   private next = 1;

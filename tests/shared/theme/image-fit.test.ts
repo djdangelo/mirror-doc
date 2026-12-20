@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitImage } from '../../../src/shared/theme/image-fit';
+import { fitImage } from '@shared/theme/image-fit';
 
 describe('fitImage', () => {
   it('keeps the natural size of images that fit', () => {

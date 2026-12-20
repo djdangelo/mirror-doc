@@ -1,10 +1,24 @@
-import type { ResolvedImage } from '../../../../domain/contracts/image-resolver';
-import { theme } from '../../../../shared/theme/tokens';
-import type { ContainerFrame, FlowUnit, IdSequence } from './flow';
-import type { Piece, PieceFrame, TextStyle } from './inline-pieces';
-import { type Line, breakLines } from './line-breaker';
-import { lineHeightOf, renderLine } from './line-renderer';
-import type { TextMeasurer } from './text-measurer';
+import type { ResolvedImage } from '@domain/contracts/image-resolver';
+import { theme } from '@shared/constants/theme';
+import type {
+  ContainerFrame,
+  FlowUnit,
+  IdSequence,
+} from '@infrastructure/exporters/pdf/layout/flow';
+import type {
+  Piece,
+  PieceFrame,
+  TextStyle,
+} from '@infrastructure/exporters/pdf/layout/inline-pieces';
+import {
+  type Line,
+  breakLines,
+} from '@infrastructure/exporters/pdf/layout/line-breaker';
+import {
+  lineHeightOf,
+  renderLine,
+} from '@infrastructure/exporters/pdf/layout/line-renderer';
+import type { TextMeasurer } from '@infrastructure/exporters/pdf/layout/text-measurer';
 
 export interface LayoutEnvironment {
   readonly measurer: TextMeasurer;

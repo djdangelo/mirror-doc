@@ -1,4 +1,4 @@
-import type { PreferenceStore } from '../../domain/contracts/preference-store';
+import type { PreferenceStore } from '@domain/contracts/preference-store';
 
 export class LocalPreferenceStore implements PreferenceStore {
   constructor(private readonly storage: Pick<Storage, 'getItem' | 'setItem'>) {}

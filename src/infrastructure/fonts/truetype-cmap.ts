@@ -1,22 +1,32 @@
-import { findTable, fontView } from './truetype-tables';
-
-const ENCODING_RECORD_OFFSET = 4;
-const ENCODING_RECORD_SIZE = 8;
-const CMAP_TAG = 'cmap';
-
-const PLATFORM_UNICODE = 0;
-const PLATFORM_WINDOWS = 3;
-const WINDOWS_UNICODE_BMP = 1;
-const WINDOWS_UNICODE_FULL = 10;
-
-const SEGMENT_MAPPING_FORMAT = 4;
-const SEGMENTED_COVERAGE_FORMAT = 12;
-const PREFERRED_FORMATS = [SEGMENTED_COVERAGE_FORMAT, SEGMENT_MAPPING_FORMAT];
-
-const MISSING_GLYPH = 0;
-const LAST_BMP_CODE_POINT = 0xfffe;
-const LAST_CODE_POINT = 0x10ffff;
-const UINT16_MASK = 0xffff;
+import { findTable, fontView } from '@infrastructure/fonts/truetype-tables';
+import {
+  ENCODING_RECORD_OFFSET,
+  ENCODING_RECORD_SIZE,
+  CMAP_TAG,
+  PLATFORM_UNICODE,
+  PLATFORM_WINDOWS,
+  WINDOWS_UNICODE_BMP,
+  WINDOWS_UNICODE_FULL,
+  SEGMENTED_COVERAGE_FORMAT,
+  PREFERRED_FORMATS,
+  MISSING_GLYPH,
+  LAST_BMP_CODE_POINT,
+  LAST_CODE_POINT,
+  UINT16_MASK,
+  UINT16_SIZE,
+  ENCODING_RECORD_COUNT_OFFSET,
+  ENCODING_ID_FIELD,
+  SUBTABLE_OFFSET_FIELD,
+  SEGMENT_COUNT_X2_OFFSET,
+  SEGMENT_END_CODES_OFFSET,
+  SEGMENT_RESERVED_PAD,
+  NO_RANGE_OFFSET,
+  GROUP_COUNT_OFFSET,
+  GROUPS_OFFSET,
+  GROUP_SIZE,
+  GROUP_END_CODE_FIELD,
+  GROUP_START_GLYPH_FIELD,
+} from '@infrastructure/constants/truetype';
 
 interface Subtable {
   readonly format: number;
@@ -33,13 +43,19 @@ const unicodeSubtables = (
   view: DataView,
   cmapOffset: number,
 ): readonly Subtable[] => {
-  const recordCount = view.getUint16(cmapOffset + 2);
+  const recordCount = view.getUint16(cmapOffset + ENCODING_RECORD_COUNT_OFFSET);
   const subtables: Subtable[] = [];
   for (let index = 0; index < recordCount; index += 1) {
     const record =
       cmapOffset + ENCODING_RECORD_OFFSET + index * ENCODING_RECORD_SIZE;
-    if (isUnicodeEncoding(view.getUint16(record), view.getUint16(record + 2))) {
-      const offset = cmapOffset + view.getUint32(record + 4);
+    if (
+      isUnicodeEncoding(
+        view.getUint16(record),
+        view.getUint16(record + ENCODING_ID_FIELD),
+      )
+    ) {
+      const offset =
+        cmapOffset + view.getUint32(record + SUBTABLE_OFFSET_FIELD);
       subtables.push({ format: view.getUint16(offset), offset });
     }
   }
@@ -54,11 +70,11 @@ const segmentGlyph = (
   rangeOffsetPosition: number,
 ): number => {
   const rangeOffset = view.getUint16(rangeOffsetPosition);
-  if (rangeOffset === 0) {
+  if (rangeOffset === NO_RANGE_OFFSET) {
     return (codePoint + delta) & UINT16_MASK;
   }
   const glyph = view.getUint16(
-    rangeOffsetPosition + rangeOffset + 2 * (codePoint - start),
+    rangeOffsetPosition + rangeOffset + UINT16_SIZE * (codePoint - start),
   );
   return glyph === MISSING_GLYPH
     ? MISSING_GLYPH
@@ -70,19 +86,21 @@ const readSegmentMapping = (
   offset: number,
   glyphs: Map<number, number>,
 ): void => {
-  const segmentCount = view.getUint16(offset + 6) / 2;
-  const endCodes = offset + 14;
-  const startCodes = endCodes + segmentCount * 2 + 2;
-  const deltas = startCodes + segmentCount * 2;
-  const rangeOffsets = deltas + segmentCount * 2;
+  const segmentCount =
+    view.getUint16(offset + SEGMENT_COUNT_X2_OFFSET) / UINT16_SIZE;
+  const endCodes = offset + SEGMENT_END_CODES_OFFSET;
+  const startCodes =
+    endCodes + segmentCount * UINT16_SIZE + SEGMENT_RESERVED_PAD;
+  const deltas = startCodes + segmentCount * UINT16_SIZE;
+  const rangeOffsets = deltas + segmentCount * UINT16_SIZE;
   for (let segment = 0; segment < segmentCount; segment += 1) {
-    const start = view.getUint16(startCodes + segment * 2);
+    const start = view.getUint16(startCodes + segment * UINT16_SIZE);
     const end = Math.min(
-      view.getUint16(endCodes + segment * 2),
+      view.getUint16(endCodes + segment * UINT16_SIZE),
       LAST_BMP_CODE_POINT,
     );
-    const delta = view.getUint16(deltas + segment * 2);
-    const rangeOffsetPosition = rangeOffsets + segment * 2;
+    const delta = view.getUint16(deltas + segment * UINT16_SIZE);
+    const rangeOffsetPosition = rangeOffsets + segment * UINT16_SIZE;
     for (let codePoint = start; codePoint <= end; codePoint += 1) {
       const glyph = segmentGlyph(
         view,
@@ -103,12 +121,15 @@ const readSegmentedCoverage = (
   offset: number,
   glyphs: Map<number, number>,
 ): void => {
-  const groupCount = view.getUint32(offset + 12);
+  const groupCount = view.getUint32(offset + GROUP_COUNT_OFFSET);
   for (let group = 0; group < groupCount; group += 1) {
-    const record = offset + 16 + group * 12;
+    const record = offset + GROUPS_OFFSET + group * GROUP_SIZE;
     const start = view.getUint32(record);
-    const end = Math.min(view.getUint32(record + 4), LAST_CODE_POINT);
-    const startGlyph = view.getUint32(record + 8);
+    const end = Math.min(
+      view.getUint32(record + GROUP_END_CODE_FIELD),
+      LAST_CODE_POINT,
+    );
+    const startGlyph = view.getUint32(record + GROUP_START_GLYPH_FIELD);
     for (let codePoint = start; codePoint <= end; codePoint += 1) {
       const glyph = startGlyph + codePoint - start;
       if (glyph !== MISSING_GLYPH) {

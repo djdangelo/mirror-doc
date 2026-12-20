@@ -1,4 +1,9 @@
-import type { BlockNode, DocumentModel, InlineNode } from './document-ast';
+import type {
+  BlockNode,
+  DocumentModel,
+  InlineNode,
+} from '@domain/models/document-ast';
+import { ROOT_VISIT_CONTEXT } from '@domain/constants/document';
 
 export type ContainerKind = 'list' | 'blockquote';
 
@@ -70,14 +75,12 @@ const visitBlock = (
   }
 };
 
-const ROOT_CONTEXT: VisitContext = { containers: [] };
-
 export const visitDocument = (
   document: DocumentModel,
   visitor: DocumentVisitor,
 ): void => {
-  visitBlocks(document.blocks, ROOT_CONTEXT, visitor);
+  visitBlocks(document.blocks, ROOT_VISIT_CONTEXT, visitor);
   for (const footnote of document.footnotes) {
-    visitBlocks(footnote.children, ROOT_CONTEXT, visitor);
+    visitBlocks(footnote.children, ROOT_VISIT_CONTEXT, visitor);
   }
 };

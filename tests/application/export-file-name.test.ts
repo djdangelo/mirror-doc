@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  exportFileName,
-  toKebabCase,
-} from '../../src/application/export-file-name';
+import { exportFileName, toKebabCase } from '@application/export-file-name';
 
 describe('exportFileName', () => {
   it('uses the loaded file name without its extension', () => {

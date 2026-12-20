@@ -1,5 +1,5 @@
-import type { BlockNode } from '../../domain/models/document-ast';
-import { theme } from './tokens';
+import type { BlockNode } from '@domain/models/document-ast';
+import { theme } from '@shared/constants/theme';
 
 const gapAfterBlock = (block: BlockNode): number => {
   switch (block.type) {

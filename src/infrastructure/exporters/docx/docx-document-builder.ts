@@ -1,21 +1,21 @@
 import { Document } from 'docx';
-import type { ExportInput } from '../../../domain/contracts/document-exporter';
+import type { ExportInput } from '@domain/contracts/document-exporter';
+import { contentArea } from '@shared/theme/page-sizes';
+import { PAGE_MARGIN_MM, PAGE_SIZES } from '@shared/constants/page-sizes';
+import { theme } from '@shared/constants/theme';
+import { mmToPt } from '@shared/theme/units';
+import { DocxBlockRenderer } from '@infrastructure/exporters/docx/docx-block-renderer';
+import { endingWithParagraph } from '@infrastructure/exporters/docx/docx-box';
 import {
-  PAGE_MARGIN_MM,
-  PAGE_SIZES,
-  contentArea,
-} from '../../../shared/theme/page-sizes';
-import { theme } from '../../../shared/theme/tokens';
-import { mmToPt } from '../../../shared/theme/units';
-import { DocxBlockRenderer } from './docx-block-renderer';
-import { endingWithParagraph } from './docx-box';
-import { embeddedFonts, fontCovering } from './docx-fonts';
-import { footnoteSection } from './docx-footnotes';
-import { DocxInlineRenderer } from './docx-inline-renderer';
-import { DocxListNumbering } from './docx-list-numbering';
-import { documentStyles } from './docx-styles';
-import { DocxTableRenderer } from './docx-table-renderer';
-import { twips } from './docx-units';
+  embeddedFonts,
+  fontCovering,
+} from '@infrastructure/exporters/docx/docx-fonts';
+import { footnoteSection } from '@infrastructure/exporters/docx/docx-footnotes';
+import { DocxInlineRenderer } from '@infrastructure/exporters/docx/docx-inline-renderer';
+import { DocxListNumbering } from '@infrastructure/exporters/docx/docx-list-numbering';
+import { documentStyles } from '@infrastructure/exporters/docx/docx-styles';
+import { DocxTableRenderer } from '@infrastructure/exporters/docx/docx-table-renderer';
+import { twips } from '@infrastructure/exporters/docx/docx-units';
 
 const pageProperties = (input: ExportInput) => {
   const page = PAGE_SIZES[input.options.pageSize];

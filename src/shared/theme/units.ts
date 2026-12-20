@@ -1,6 +1,8 @@
-const MM_PER_INCH = 25.4;
-const PT_PER_INCH = 72;
-const CSS_PX_PER_INCH = 96;
+import {
+  MM_PER_INCH,
+  PT_PER_INCH,
+  CSS_PX_PER_INCH,
+} from '@shared/constants/units';
 
 export const mmToPt = (mm: number): number => (mm / MM_PER_INCH) * PT_PER_INCH;
 

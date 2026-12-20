@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  bulletShapeForDepth,
-  inlineCodeSizePt,
-  theme,
-} from '../../../src/shared/theme/tokens';
+import { bulletShapeForDepth, inlineCodeSizePt } from '@shared/theme/tokens';
+import { theme } from '@shared/constants/theme';
 
 describe('bulletShapeForDepth', () => {
   it('cycles disc, circle and square by depth', () => {

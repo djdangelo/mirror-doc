@@ -2,42 +2,33 @@ import type {
   BlockNode,
   DocumentModel,
   FootnoteDefinition,
-  HeadingLevel,
   InlineNode,
   ListItemNode,
   TableCell,
   TableColumn,
-} from '../../domain/models/document-ast';
-import { isNavigableHref } from '../../domain/models/link-target';
-import { gapBetweenBlocks } from '../../shared/theme/block-spacing';
-import { bulletShapeForDepth, theme } from '../../shared/theme/tokens';
-import { gapStyle } from './preview-theme';
+} from '@domain/models/document-ast';
+import { isNavigableHref } from '@domain/models/link-target';
+import { gapBetweenBlocks } from '@shared/theme/block-spacing';
+import { bulletShapeForDepth } from '@shared/theme/tokens';
+import { theme } from '@shared/constants/theme';
+import { gapStyle } from '@presentation/preview/preview-theme';
+import {
+  HEADING_TAGS,
+  ROOT_PREVIEW_CONTEXT,
+  SVG_NAMESPACE,
+  LINK_TARGET,
+  LINK_REL,
+  PREVIEW_CLASSES,
+  HEADING_CLASSES,
+} from '@presentation/constants/preview';
 
-interface PreviewContext {
+export interface PreviewContext {
   readonly depth: number;
   readonly listDepth: number;
   readonly inListItem: boolean;
 }
 
 type BlockOf<T extends BlockNode['type']> = Extract<BlockNode, { type: T }>;
-
-const HEADING_TAGS = {
-  1: 'h1',
-  2: 'h2',
-  3: 'h3',
-  4: 'h4',
-  5: 'h5',
-  6: 'h6',
-} as const satisfies Readonly<
-  Record<HeadingLevel, keyof HTMLElementTagNameMap>
->;
-
-const ROOT: PreviewContext = { depth: 0, listDepth: 0, inListItem: false };
-
-const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
-
-const LINK_TARGET = '_blank';
-const LINK_REL = 'noopener noreferrer';
 
 export class PreviewRenderer {
   constructor(private readonly document: Document) {}
@@ -46,9 +37,9 @@ export class PreviewRenderer {
     model: DocumentModel,
     imageUrls: ReadonlyMap<string, string>,
   ): HTMLElement {
-    const page = this.element('article', 'md-page');
+    const page = this.element('article', PREVIEW_CLASSES.page);
     page.append(
-      ...this.blocks(model.blocks, ROOT, 0, imageUrls),
+      ...this.blocks(model.blocks, ROOT_PREVIEW_CONTEXT, 0, imageUrls),
       ...this.footnotes(model.footnotes, imageUrls),
     );
     return page;
@@ -95,8 +86,8 @@ export class PreviewRenderer {
         const heading = this.element(
           HEADING_TAGS[block.level],
           theme.headings[block.level].ruleBelow
-            ? `md-h${String(block.level)} md-rule`
-            : `md-h${String(block.level)}`,
+            ? `${HEADING_CLASSES[block.level]} ${PREVIEW_CLASSES.headingRule}`
+            : HEADING_CLASSES[block.level],
         );
         heading.append(...this.inlines(block.children, imageUrls));
         return heading;
@@ -106,7 +97,7 @@ export class PreviewRenderer {
       case 'blockquote':
         return this.blockquote(block, context, imageUrls);
       case 'codeBlock': {
-        const pre = this.element('pre', 'md-code-block');
+        const pre = this.element('pre', PREVIEW_CLASSES.codeBlock);
         const code = this.element('code');
         code.textContent = block.code;
         pre.append(code);
@@ -117,7 +108,7 @@ export class PreviewRenderer {
       case 'table':
         return this.table(block, imageUrls);
       case 'thematicBreak':
-        return this.element('hr', 'md-hr');
+        return this.element('hr', PREVIEW_CLASSES.thematicBreak);
     }
   }
 
@@ -125,13 +116,17 @@ export class PreviewRenderer {
     children: readonly InlineNode[],
     imageUrls: ReadonlyMap<string, string>,
   ): HTMLElement {
-    const paragraph = this.element('p', 'md-p');
+    const paragraph = this.element('p', PREVIEW_CLASSES.paragraph);
     paragraph.append(...this.inlines(children, imageUrls));
     return paragraph;
   }
 
   private nestable(context: PreviewContext): boolean {
     return context.depth < theme.nesting.maxDepth;
+  }
+
+  private containerClass(base: string, context: PreviewContext): string {
+    return this.nestable(context) ? base : `${base} ${PREVIEW_CLASSES.flat}`;
   }
 
   private blockquote(
@@ -141,7 +136,7 @@ export class PreviewRenderer {
   ): HTMLElement {
     const quote = this.element(
       'blockquote',
-      this.nestable(context) ? 'md-quote' : 'md-quote md-flat',
+      this.containerClass(PREVIEW_CLASSES.quote, context),
     );
     quote.append(
       ...this.blocks(
@@ -161,7 +156,7 @@ export class PreviewRenderer {
   ): HTMLElement {
     const list = this.element(
       block.ordered ? 'ol' : 'ul',
-      this.nestable(context) ? 'md-list' : 'md-list md-flat',
+      this.containerClass(PREVIEW_CLASSES.list, context),
     );
     if (
       block.ordered &&
@@ -198,10 +193,10 @@ export class PreviewRenderer {
     gapPt: number,
     imageUrls: ReadonlyMap<string, string>,
   ): HTMLElement {
-    const listItem = this.element('li', 'md-li');
+    const listItem = this.element('li', PREVIEW_CLASSES.listItem);
     listItem.style.marginBottom = gapStyle(gapPt);
     if (item.checked !== undefined) {
-      listItem.classList.add('md-task');
+      listItem.classList.add(PREVIEW_CLASSES.task);
       listItem.append(this.checkbox(item.checked));
     }
     listItem.append(...this.blocks(item.children, context, 0, imageUrls));
@@ -225,7 +220,7 @@ export class PreviewRenderer {
     const inset = String(borderRatio / 2);
     const side = String(1 - borderRatio);
     const box = this.svg('svg', {
-      class: 'md-checkbox',
+      class: PREVIEW_CLASSES.checkbox,
       viewBox: '0 0 1 1',
       role: 'img',
       'aria-checked': String(checked),
@@ -268,7 +263,7 @@ export class PreviewRenderer {
       ...block.rows.map((row) => row.length),
       1,
     );
-    const table = this.element('table', 'md-table');
+    const table = this.element('table', PREVIEW_CLASSES.table);
     const head = this.element('thead');
     head.append(this.row(block.header, block.columns, count, 'th', imageUrls));
     const body = this.element('tbody');
@@ -308,13 +303,13 @@ export class PreviewRenderer {
     if (footnotes.length === 0) {
       return [];
     }
-    const section = this.element('section', 'md-footnotes');
+    const section = this.element('section', PREVIEW_CLASSES.footnotes);
     section.append(
-      this.element('div', 'md-footnote-separator'),
+      this.element('div', PREVIEW_CLASSES.footnoteSeparator),
       ...footnotes.flatMap((footnote) =>
         this.blocks(
           withNumber(footnote),
-          ROOT,
+          ROOT_PREVIEW_CONTEXT,
           theme.spacing.paragraphAfterPt,
           imageUrls,
         ),
@@ -354,7 +349,7 @@ export class PreviewRenderer {
       case 'strike':
         return this.wrap('del', node.children, imageUrls);
       case 'inlineCode': {
-        const code = this.element('code', 'md-inline-code');
+        const code = this.element('code', PREVIEW_CLASSES.inlineCode);
         code.textContent = node.value;
         return code;
       }
@@ -365,7 +360,7 @@ export class PreviewRenderer {
       case 'lineBreak':
         return this.element('br');
       case 'footnoteReference': {
-        const reference = this.element('sup', 'md-sup');
+        const reference = this.element('sup', PREVIEW_CLASSES.superscript);
         reference.textContent = String(node.index);
         return reference;
       }
@@ -378,11 +373,11 @@ export class PreviewRenderer {
     imageUrls: ReadonlyMap<string, string>,
   ): HTMLElement {
     if (!isNavigableHref(href)) {
-      const span = this.element('span', 'md-link');
+      const span = this.element('span', PREVIEW_CLASSES.link);
       span.append(...this.inlines(children, imageUrls));
       return span;
     }
-    const anchor = this.element('a', 'md-link');
+    const anchor = this.element('a', PREVIEW_CLASSES.link);
     anchor.href = href.trim();
     anchor.target = LINK_TARGET;
     anchor.rel = LINK_REL;
@@ -401,7 +396,7 @@ export class PreviewRenderer {
       fallback.textContent = alt;
       return fallback;
     }
-    const image = this.element('img', 'md-img');
+    const image = this.element('img', PREVIEW_CLASSES.image);
     image.src = url;
     image.alt = alt;
     return image;

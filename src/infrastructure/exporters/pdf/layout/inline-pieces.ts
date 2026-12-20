@@ -1,14 +1,12 @@
-import type { FontFaceStyle } from '../../../../domain/contracts/font-provider';
-import type { ResolvedImage } from '../../../../domain/contracts/image-resolver';
-import type { InlineNode } from '../../../../domain/models/document-ast';
-import { isNavigableHref } from '../../../../domain/models/link-target';
-import { fitImage } from '../../../../shared/theme/image-fit';
-import {
-  type HexColor,
-  inlineCodeSizePt,
-  theme,
-} from '../../../../shared/theme/tokens';
-import type { FontRole } from './draw-commands';
+import type { FontFaceStyle } from '@domain/contracts/font-provider';
+import type { ResolvedImage } from '@domain/contracts/image-resolver';
+import type { InlineNode } from '@domain/models/document-ast';
+import { isNavigableHref } from '@domain/models/link-target';
+import { fitImage } from '@shared/theme/image-fit';
+import { type HexColor, inlineCodeSizePt } from '@shared/theme/tokens';
+import { theme } from '@shared/constants/theme';
+import type { FontRole } from '@infrastructure/exporters/pdf/layout/draw-commands';
+import { TEXT_TOKENS, LEADING_WHITESPACE } from '@infrastructure/constants/pdf';
 
 export interface TextStyle {
   readonly role: FontRole;
@@ -44,9 +42,6 @@ export interface PieceFrame {
   readonly images: ReadonlyMap<string, ResolvedImage>;
 }
 
-const TOKENS = /\s+|\S+/g;
-const WHITESPACE = /^\s/;
-
 export const faceOf = (style: TextStyle): FontFaceStyle => {
   if (style.bold && style.italic) {
     return 'boldItalic';
@@ -73,11 +68,11 @@ export const baseTextStyle = (
 });
 
 export const textPieces = (text: string, style: TextStyle): Piece[] =>
-  (text.match(TOKENS) ?? []).map((token) => ({
+  (text.match(TEXT_TOKENS) ?? []).map((token) => ({
     type: 'text',
     text: token,
     style,
-    isSpace: WHITESPACE.test(token),
+    isSpace: LEADING_WHITESPACE.test(token),
   }));
 
 const linkStyle = (style: TextStyle, href: string): TextStyle => {

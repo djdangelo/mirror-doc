@@ -1,6 +1,8 @@
-import type { ImageTranscoder } from './image-transcoder';
-
-const PNG_MIME_TYPE = 'image/png';
+import type { ImageTranscoder } from '@infrastructure/images/image-transcoder';
+import {
+  PNG_MIME_TYPE,
+  CANVAS_CONTEXT,
+} from '@infrastructure/constants/images';
 
 const loadImage = (
   image: HTMLImageElement,
@@ -45,7 +47,7 @@ export class CanvasImageTranscoder implements ImageTranscoder {
     const canvas = this.document.createElement('canvas');
     canvas.width = image.naturalWidth;
     canvas.height = image.naturalHeight;
-    const context = canvas.getContext('2d');
+    const context = canvas.getContext(CANVAS_CONTEXT);
     if (context === null || canvas.width === 0 || canvas.height === 0) {
       return undefined;
     }

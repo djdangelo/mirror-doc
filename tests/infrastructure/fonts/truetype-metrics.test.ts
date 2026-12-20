@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { readFontMetrics } from '../../../src/infrastructure/fonts/truetype-metrics';
-import { publicFile } from '../public-fonts';
+import { readFontMetrics } from '@infrastructure/fonts/truetype-metrics';
+import { publicFile } from '@tests/infrastructure/public-fonts';
 
 describe('readFontMetrics', () => {
   it('reads the advance of every character of a monospaced font', () => {

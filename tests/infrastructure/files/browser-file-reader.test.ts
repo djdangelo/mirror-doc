@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BrowserFileReader } from '../../../src/infrastructure/files/browser-file-reader';
+import { BrowserFileReader } from '@infrastructure/files/browser-file-reader';
 
 const reader = new BrowserFileReader();
 

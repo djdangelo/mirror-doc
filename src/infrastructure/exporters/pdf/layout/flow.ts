@@ -1,9 +1,9 @@
-import type { HexColor } from '../../../../shared/theme/tokens';
+import type { HexColor } from '@shared/theme/tokens';
 import {
   type DrawCommand,
   type Stroke,
   translateCommands,
-} from './draw-commands';
+} from '@infrastructure/exporters/pdf/layout/draw-commands';
 
 export type ContainerFrame =
   | {

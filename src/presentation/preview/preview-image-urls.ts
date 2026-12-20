@@ -1,4 +1,4 @@
-import type { ResolvedImage } from '../../domain/contracts/image-resolver';
+import type { ResolvedImage } from '@domain/contracts/image-resolver';
 
 export interface ObjectUrlFactory {
   create(blob: Blob): string;

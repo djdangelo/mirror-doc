@@ -4,20 +4,20 @@ import {
   type FidelityWarning,
   fidelityReport,
   fidelityWarning,
-} from '../../domain/fidelity/fidelity-warnings';
+} from '@domain/fidelity/fidelity-warnings';
 import type {
   BlockNode,
   DocumentModel,
   InlineNode,
-} from '../../domain/models/document-ast';
-import type { VisitContext } from '../../domain/models/document-visitor';
-import { visitDocument } from '../../domain/models/document-visitor';
-import type { ExportOptions } from '../../domain/models/export-options';
-import { isNavigableHref } from '../../domain/models/link-target';
-import { nestedIndentPt } from '../../shared/theme/nesting';
-import { contentArea } from '../../shared/theme/page-sizes';
-import { theme } from '../../shared/theme/tokens';
-import { mmToPt } from '../../shared/theme/units';
+} from '@domain/models/document-ast';
+import type { VisitContext } from '@domain/models/document-visitor';
+import { visitDocument } from '@domain/models/document-visitor';
+import type { ExportOptions } from '@domain/models/export-options';
+import { isNavigableHref } from '@domain/models/link-target';
+import { nestedIndentPt } from '@shared/theme/nesting';
+import { contentArea } from '@shared/theme/page-sizes';
+import { theme } from '@shared/constants/theme';
+import { mmToPt } from '@shared/theme/units';
 
 const deepNestingWarning = (
   node: BlockNode,

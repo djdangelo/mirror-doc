@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { CachingImageResolver } from '../../src/application/caching-image-resolver';
-import type { SessionFile } from '../../src/domain/contracts/image-resolver';
-import { MapImageResolver } from './fakes';
+import { CachingImageResolver } from '@application/caching-image-resolver';
+import type { SessionFile } from '@domain/contracts/image-resolver';
+import { MapImageResolver } from '@tests/application/fakes';
 
 const files: readonly SessionFile[] = [];
 

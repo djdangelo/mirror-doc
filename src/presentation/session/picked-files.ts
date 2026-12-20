@@ -1,6 +1,12 @@
-import type { SessionFile } from '../../domain/contracts/image-resolver';
-import type { SourceFileReader } from '../../domain/contracts/source-file-reader';
-import type { ConversionError } from '../../domain/models/result';
+import type { SessionFile } from '@domain/contracts/image-resolver';
+import type { SourceFileReader } from '@domain/contracts/source-file-reader';
+import type { ConversionError } from '@domain/models/result';
+import {
+  MARKDOWN_EXTENSION,
+  IMAGE_EXTENSION,
+  IMAGE_MIME_PREFIX,
+  PATH_SEPARATOR,
+} from '@presentation/constants/session';
 
 export interface PickedFile {
   readonly file: Blob;
@@ -17,11 +23,6 @@ export interface PickedFilesContent {
   readonly sessionFiles: readonly SessionFile[];
   readonly errors: readonly ConversionError[];
 }
-
-const MARKDOWN_EXTENSION = /\.(md|markdown|mdown|mkd)$/i;
-const IMAGE_EXTENSION = /\.(png|jpe?g|gif|webp|bmp|avif|svg)$/i;
-const IMAGE_MIME_PREFIX = 'image/';
-const PATH_SEPARATOR = '/';
 
 export const isMarkdownPath = (path: string): boolean =>
   MARKDOWN_EXTENSION.test(path);

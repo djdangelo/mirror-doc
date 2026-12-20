@@ -1,15 +1,15 @@
 import type { Html, List, ListItem, RootContent, Table, TableRow } from 'mdast';
-import { fidelityWarning } from '../../domain/fidelity/fidelity-warnings';
+import { fidelityWarning } from '@domain/fidelity/fidelity-warnings';
 import type {
   BlockNode,
   ListItemNode,
   TableCell,
   TableColumn,
-} from '../../domain/models/document-ast';
-import type { ConversionContext } from './conversion-context';
-import { convertPhrasing } from './inline-converter';
-import { mdastToString } from './mdast-index';
-import { firstLine, isLineBreakTag } from './raw-html';
+} from '@domain/models/document-ast';
+import type { ConversionContext } from '@infrastructure/parsers/conversion-context';
+import { convertPhrasing } from '@infrastructure/parsers/inline-converter';
+import { mdastToString } from '@infrastructure/parsers/mdast-index';
+import { firstLine, isLineBreakTag } from '@infrastructure/parsers/raw-html';
 
 export const convertBlocks = (
   nodes: readonly RootContent[],

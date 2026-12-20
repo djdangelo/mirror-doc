@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { SessionFile } from '../../../src/domain/contracts/image-resolver';
+import type { SessionFile } from '@domain/contracts/image-resolver';
 import {
   findSessionFile,
   pathSegments,
-} from '../../../src/infrastructure/images/session-file-lookup';
+} from '@infrastructure/images/session-file-lookup';
 
 const file = (path: string): SessionFile => ({
   path,

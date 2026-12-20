@@ -1,6 +1,6 @@
 import type { Definition } from 'mdast';
-import type { FootnoteRegistry } from './footnote-registry';
-import type { WarningCollector } from './warning-collector';
+import type { FootnoteRegistry } from '@infrastructure/parsers/footnote-registry';
+import type { WarningCollector } from '@infrastructure/parsers/warning-collector';
 
 export interface ConversionContext {
   readonly definitions: ReadonlyMap<string, Definition>;

@@ -1,6 +1,8 @@
-import { type BulletShape, theme } from '../../../../shared/theme/tokens';
-import type { DrawCommand, FontRef } from './draw-commands';
-import type { TextMeasurer } from './text-measurer';
+import { type BulletShape } from '@shared/theme/tokens';
+import { theme } from '@shared/constants/theme';
+import type { DrawCommand } from '@infrastructure/exporters/pdf/layout/draw-commands';
+import type { TextMeasurer } from '@infrastructure/exporters/pdf/layout/text-measurer';
+import { MARKER_FONT } from '@infrastructure/constants/pdf';
 
 export type ListMarker =
   | { readonly type: 'bullet'; readonly shape: BulletShape }
@@ -12,8 +14,6 @@ export interface MarkerPosition {
   readonly baseline: number;
   readonly sizePt: number;
 }
-
-const MARKER_FONT: FontRef = { role: 'body', face: 'regular' };
 
 const bullet = (
   shape: BulletShape,

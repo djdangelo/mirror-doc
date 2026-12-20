@@ -1,17 +1,11 @@
-import type { FidelityWarning } from '../../domain/fidelity/fidelity-warnings';
-import type { ConversionError } from '../../domain/models/result';
+import type { FidelityWarning } from '@domain/fidelity/fidelity-warnings';
+import type { ConversionError } from '@domain/models/result';
 import type {
-  Dictionary,
   Language,
   MessageKey,
   MessageParams,
-} from './dictionary';
-import { en } from './en';
-import { es } from './es';
-
-const DICTIONARIES: Readonly<Record<Language, Dictionary>> = { es, en };
-
-const PLACEHOLDER = /\{(\w+)\}/g;
+} from '@presentation/i18n/dictionary';
+import { DICTIONARIES, PLACEHOLDER } from '@presentation/constants/i18n';
 
 export class Translator {
   constructor(readonly language: Language) {}

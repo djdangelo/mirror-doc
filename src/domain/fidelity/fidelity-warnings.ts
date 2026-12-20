@@ -1,6 +1,6 @@
-import type { FontSet } from '../contracts/font-provider';
-import type { DocumentModel, NodeType } from '../models/document-ast';
-import type { ExportOptions } from '../models/export-options';
+import type { FontSet } from '@domain/contracts/font-provider';
+import type { DocumentModel, NodeType } from '@domain/models/document-ast';
+import type { ExportOptions } from '@domain/models/export-options';
 
 export type FidelityIssueCode =
   | 'LOCAL_IMAGE_PATH_UNRESOLVED'

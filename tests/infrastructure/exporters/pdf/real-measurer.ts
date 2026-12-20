@@ -1,15 +1,15 @@
 // Medidor con las métricas reales de las fuentes de public/.
-import type { FontFaces } from '../../../../src/domain/contracts/font-provider';
-import type { FontFamilyId } from '../../../../src/domain/models/export-options';
+import type { FontFaces } from '@domain/contracts/font-provider';
+import type { FontFamilyId } from '@domain/models/export-options';
 import {
   type FaceMetrics,
   TextMeasurer,
-} from '../../../../src/infrastructure/exporters/pdf/layout/text-measurer';
+} from '@infrastructure/exporters/pdf/layout/text-measurer';
 import {
   type FontMetrics,
   readFontMetrics,
-} from '../../../../src/infrastructure/fonts/truetype-metrics';
-import { loadPublicFontSet } from '../../public-fonts';
+} from '@infrastructure/fonts/truetype-metrics';
+import { loadPublicFontSet } from '@tests/infrastructure/public-fonts';
 
 const metricsOf = (data: Uint8Array): FontMetrics => {
   const metrics = readFontMetrics(data);

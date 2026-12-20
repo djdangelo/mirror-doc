@@ -1,13 +1,13 @@
-import type { ResolvedImage } from '../../domain/contracts/image-resolver';
-import type { DocumentModel } from '../../domain/models/document-ast';
-import type { ExportOptions } from '../../domain/models/export-options';
-import type { Localizer } from '../i18n/localizer';
-import { createElement } from '../dom/create-element';
-import type { PreviewFontLoader } from '../preview/preview-fonts';
-import type { PreviewImageUrls } from '../preview/preview-image-urls';
-import type { PreviewRenderer } from '../preview/preview-renderer';
-import { applyPreviewTheme } from '../preview/preview-theme';
-import { UI } from './ui-classes';
+import type { ResolvedImage } from '@domain/contracts/image-resolver';
+import type { DocumentModel } from '@domain/models/document-ast';
+import type { ExportOptions } from '@domain/models/export-options';
+import type { Localizer } from '@presentation/i18n/localizer';
+import { createElement } from '@presentation/dom/create-element';
+import type { PreviewFontLoader } from '@presentation/preview/preview-fonts';
+import type { PreviewImageUrls } from '@presentation/preview/preview-image-urls';
+import type { PreviewRenderer } from '@presentation/preview/preview-renderer';
+import { applyPreviewTheme } from '@presentation/preview/preview-theme';
+import { UI } from '@presentation/constants/ui-classes';
 
 export interface PreviewDependencies {
   readonly renderer: PreviewRenderer;
@@ -30,18 +30,17 @@ export const previewView = (
   dependencies: PreviewDependencies,
 ): PreviewView => {
   const element = createElement(document, 'section', {
-    className: 'flex min-h-0 flex-col gap-2',
+    className: UI.panel,
   });
   const title = createElement(document, 'h2', { className: UI.panelTitle });
   const viewport = createElement(document, 'div', {
-    className:
-      'min-h-80 flex-1 overflow-auto rounded-md border border-slate-200 bg-slate-100 p-4',
+    className: UI.previewViewport,
   });
   const sheet = createElement(document, 'div', {
-    className: 'mx-auto w-fit bg-white shadow-md',
+    className: UI.previewSheet,
   });
   const empty = createElement(document, 'p', {
-    className: `${UI.hint} text-center`,
+    className: UI.previewEmpty,
   });
   viewport.append(empty);
   localizer.bind((t) => {

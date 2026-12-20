@@ -2,20 +2,13 @@ import type {
   FontFaces,
   FontProvider,
   FontSet,
-} from '../../domain/contracts/font-provider';
-import type { FontFamilyId } from '../../domain/models/export-options';
-import {
-  type ConversionError,
-  type Result,
-  ok,
-} from '../../domain/models/result';
-import {
-  BODY_FONTS,
-  type FontFamilyEntry,
-  MONO_FONT,
-} from '../../shared/theme/font-catalog';
-import { type HttpFetch, fetchBytes } from '../http/fetch-bytes';
-import { loadFontFaces } from './font-faces-loader';
+} from '@domain/contracts/font-provider';
+import type { FontFamilyId } from '@domain/models/export-options';
+import { type ConversionError, type Result, ok } from '@domain/models/result';
+import { type FontFamilyEntry } from '@shared/theme/font-catalog';
+import { BODY_FONTS, MONO_FONT } from '@shared/constants/font-catalog';
+import { type HttpFetch, fetchBytes } from '@infrastructure/http/fetch-bytes';
+import { loadFontFaces } from '@infrastructure/fonts/font-faces-loader';
 
 export class StaticFontProvider implements FontProvider {
   private readonly cache = new Map<

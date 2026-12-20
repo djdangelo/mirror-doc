@@ -2,11 +2,14 @@ import type {
   BlockNode,
   FootnoteDefinition,
   InlineNode,
-} from '../../../../domain/models/document-ast';
-import { theme } from '../../../../shared/theme/tokens';
-import type { BlockLayout } from './block-layout';
-import { type FlowUnit, gapUnit } from './flow';
-import type { BlockContext } from './layout-context';
+} from '@domain/models/document-ast';
+import { theme } from '@shared/constants/theme';
+import type { BlockLayout } from '@infrastructure/exporters/pdf/layout/block-layout';
+import {
+  type FlowUnit,
+  gapUnit,
+} from '@infrastructure/exporters/pdf/layout/flow';
+import type { BlockContext } from '@infrastructure/exporters/pdf/layout/layout-context';
 
 const numberLead = (index: number): readonly InlineNode[] => [
   { type: 'footnoteReference', index },

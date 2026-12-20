@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { LocalPreferenceStore } from '../../../src/infrastructure/storage/local-preference-store';
+import { LocalPreferenceStore } from '@infrastructure/storage/local-preference-store';
 
 describe('LocalPreferenceStore', () => {
   it('reads back what it writes and undefined for missing keys', () => {

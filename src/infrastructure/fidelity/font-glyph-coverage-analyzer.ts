@@ -1,14 +1,15 @@
-import type { FontFaces, FontSet } from '../../domain/contracts/font-provider';
+import type { FontFaces, FontSet } from '@domain/contracts/font-provider';
 import {
   type FidelityWarning,
   type GlyphCoverageAnalyzer,
   fidelityWarning,
-} from '../../domain/fidelity/fidelity-warnings';
-import type { DocumentModel, NodeType } from '../../domain/models/document-ast';
-import { visitDocument } from '../../domain/models/document-visitor';
-
-const FIRST_PRINTABLE_CODE_POINT = 0x20;
-const DELETE_CODE_POINT = 0x7f;
+} from '@domain/fidelity/fidelity-warnings';
+import type { DocumentModel, NodeType } from '@domain/models/document-ast';
+import { visitDocument } from '@domain/models/document-visitor';
+import {
+  FIRST_PRINTABLE_CODE_POINT,
+  DELETE_CODE_POINT,
+} from '@infrastructure/constants/fidelity';
 
 const isControl = (codePoint: number): boolean =>
   codePoint < FIRST_PRINTABLE_CODE_POINT || codePoint === DELETE_CODE_POINT;

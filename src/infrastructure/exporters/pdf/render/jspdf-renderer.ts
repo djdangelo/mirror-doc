@@ -3,26 +3,37 @@ import type {
   FontFaceStyle,
   FontFaces,
   FontSet,
-} from '../../../../domain/contracts/font-provider';
-import { FONT_FACE_STYLES } from '../../../../shared/theme/font-catalog';
-import type { DrawCommand, FontRole, Stroke } from '../layout/draw-commands';
-import type { PdfLayout } from '../layout/document-layout';
+} from '@domain/contracts/font-provider';
+import { FONT_FACE_STYLES } from '@shared/constants/font-catalog';
+import type {
+  DrawCommand,
+  FontRole,
+  Stroke,
+} from '@infrastructure/exporters/pdf/layout/draw-commands';
+import type { PdfLayout } from '@infrastructure/exporters/pdf/layout/document-layout';
+import {
+  JSPDF_STYLES,
+  UNICODE_ENCODING,
+  BINARY_CHUNK,
+  ROUND_STROKE,
+  FONT_ID_PREFIX,
+  FONT_FILE_EXTENSION,
+  FONT_NAME_SPACES,
+  PDF_UNIT,
+  PDF_ORIENTATION,
+  PDF_OUTPUT_TYPE,
+  TEXT_BASELINE,
+  PAINT_FILL,
+  PAINT_STROKE,
+  PAINT_FILL_AND_STROKE,
+  UNIT_SCALE,
+  IMAGE_FORMATS,
+} from '@infrastructure/constants/pdf';
 
-const JSPDF_STYLES = {
-  regular: 'normal',
-  bold: 'bold',
-  italic: 'italic',
-  boldItalic: 'bolditalic',
-} as const satisfies Record<FontFaceStyle, string>;
-
-const UNICODE_ENCODING = 'Identity-H';
-const BINARY_CHUNK = 0x8000;
-const ROUND = 'round';
-
-const fontId = (role: FontRole): string => `mirror-doc-${role}`;
+const fontId = (role: FontRole): string => `${FONT_ID_PREFIX}-${role}`;
 
 const fontFileName = (faces: FontFaces, face: FontFaceStyle): string =>
-  `${faces.familyName.replace(/\s+/g, '')}-${JSPDF_STYLES[face]}.ttf`;
+  `${faces.familyName.replace(FONT_NAME_SPACES, '')}-${JSPDF_STYLES[face]}${FONT_FILE_EXTENSION}`;
 
 const binaryString = (bytes: Uint8Array): string => {
   let result = '';
@@ -56,9 +67,9 @@ const registerFonts = (pdf: jsPDF, fonts: FontSet): void => {
 
 const paintStyle = (fill: boolean, stroke: boolean): string => {
   if (fill && stroke) {
-    return 'FD';
+    return PAINT_FILL_AND_STROKE;
   }
-  return fill ? 'F' : 'S';
+  return fill ? PAINT_FILL : PAINT_STROKE;
 };
 
 const applyPaint = (
@@ -92,9 +103,9 @@ const drawPolyline = (
   });
   pdf.setDrawColor(command.stroke.color);
   pdf.setLineWidth(command.stroke.widthPt);
-  pdf.setLineCap(ROUND);
-  pdf.setLineJoin(ROUND);
-  pdf.lines(deltas, first.x, first.y, [1, 1], 'S', false);
+  pdf.setLineCap(ROUND_STROKE);
+  pdf.setLineJoin(ROUND_STROKE);
+  pdf.lines(deltas, first.x, first.y, UNIT_SCALE, PAINT_STROKE, false);
 };
 
 const drawCommand = (pdf: jsPDF, command: DrawCommand): void => {
@@ -103,7 +114,7 @@ const drawCommand = (pdf: jsPDF, command: DrawCommand): void => {
       pdf.setFont(fontId(command.font.role), JSPDF_STYLES[command.font.face]);
       pdf.setFontSize(command.sizePt);
       pdf.setTextColor(command.color);
-      pdf.text(command.text, command.x, command.y, { baseline: 'alphabetic' });
+      pdf.text(command.text, command.x, command.y, { baseline: TEXT_BASELINE });
       return;
     case 'rect':
       pdf.rect(
@@ -128,7 +139,7 @@ const drawCommand = (pdf: jsPDF, command: DrawCommand): void => {
     case 'image':
       pdf.addImage(
         command.image.data,
-        command.image.mimeType === 'image/png' ? 'PNG' : 'JPEG',
+        IMAGE_FORMATS[command.image.mimeType],
         command.x,
         command.y,
         command.width,
@@ -150,9 +161,9 @@ export const renderPdf = (
 ): Blob => {
   const format = [layout.widthPt, layout.heightPt];
   const pdf = new jsPDF({
-    unit: 'pt',
+    unit: PDF_UNIT,
     format,
-    orientation: 'portrait',
+    orientation: PDF_ORIENTATION,
     compress: true,
     putOnlyUsedFonts: true,
   });
@@ -162,11 +173,11 @@ export const renderPdf = (
   }
   layout.pages.forEach((page, index) => {
     if (index > 0) {
-      pdf.addPage(format, 'portrait');
+      pdf.addPage(format, PDF_ORIENTATION);
     }
     for (const command of page.commands) {
       drawCommand(pdf, command);
     }
   });
-  return pdf.output('blob');
+  return pdf.output(PDF_OUTPUT_TYPE);
 };

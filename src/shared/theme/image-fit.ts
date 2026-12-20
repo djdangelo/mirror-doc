@@ -1,4 +1,4 @@
-import { pxToPt } from './units';
+import { pxToPt } from '@shared/theme/units';
 
 export interface ImageBox {
   readonly widthPt: number;

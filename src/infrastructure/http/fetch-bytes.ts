@@ -1,3 +1,7 @@
+import {
+  CONTENT_TYPE_HEADER,
+  MEDIA_TYPE_PARAMETER_SEPARATOR,
+} from '@infrastructure/constants/http';
 export type HttpFetch = (url: string, init: RequestInit) => Promise<Response>;
 
 export interface FetchedBytes {
@@ -6,7 +10,8 @@ export interface FetchedBytes {
 }
 
 const mediaType = (contentType: string | null): string =>
-  contentType?.split(';')[0]?.trim().toLowerCase() ?? '';
+  contentType?.split(MEDIA_TYPE_PARAMETER_SEPARATOR)[0]?.trim().toLowerCase() ??
+  '';
 
 const requestInit = (timeoutMs: number | undefined): RequestInit =>
   timeoutMs === undefined ? {} : { signal: AbortSignal.timeout(timeoutMs) };
@@ -23,7 +28,7 @@ export const fetchBytes = async (
     }
     return {
       data: new Uint8Array(await response.arrayBuffer()),
-      mimeType: mediaType(response.headers.get('content-type')),
+      mimeType: mediaType(response.headers.get(CONTENT_TYPE_HEADER)),
     };
   } catch {
     return undefined;

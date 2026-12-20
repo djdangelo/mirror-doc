@@ -1,5 +1,4 @@
 import {
-  AlignmentType,
   BorderStyle,
   type IBorderOptions,
   Paragraph,
@@ -13,25 +12,22 @@ import {
 import type {
   TableCell as TableCellNode,
   TableColumn,
-  TextAlignment,
-} from '../../../domain/models/document-ast';
-import { theme } from '../../../shared/theme/tokens';
-import type { DocxInlineRenderer } from './docx-inline-renderer';
-import { borderEighths, docxColor, twips } from './docx-units';
+} from '@domain/models/document-ast';
+import { theme } from '@shared/constants/theme';
+import type { DocxInlineRenderer } from '@infrastructure/exporters/docx/docx-inline-renderer';
+import {
+  borderEighths,
+  docxColor,
+  twips,
+} from '@infrastructure/exporters/docx/docx-units';
+import { ALIGNMENTS } from '@infrastructure/constants/docx';
+import { EMPTY_TABLE_CELL } from '@domain/constants/document';
 
 export interface TableNode {
   readonly columns: readonly TableColumn[];
   readonly header: readonly TableCellNode[];
   readonly rows: readonly (readonly TableCellNode[])[];
 }
-
-const ALIGNMENTS = {
-  left: AlignmentType.LEFT,
-  center: AlignmentType.CENTER,
-  right: AlignmentType.RIGHT,
-} as const satisfies Record<TextAlignment, string>;
-
-const EMPTY_CELL: TableCellNode = { children: [] };
 
 const gridLine = (): IBorderOptions => ({
   style: BorderStyle.SINGLE,
@@ -98,7 +94,7 @@ export class DocxTableRenderer {
     return new TableRow({
       ...(frame.isHeader ? { tableHeader: true, cantSplit: true } : {}),
       children: Array.from({ length: columnCount }, (_, index) =>
-        this.cell(cells[index] ?? EMPTY_CELL, columns[index], frame),
+        this.cell(cells[index] ?? EMPTY_TABLE_CELL, columns[index], frame),
       ),
     });
   }

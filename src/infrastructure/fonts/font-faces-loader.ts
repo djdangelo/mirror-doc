@@ -1,19 +1,13 @@
-import type {
-  FontFaceStyle,
-  FontFaces,
-} from '../../domain/contracts/font-provider';
+import type { FontFaceStyle, FontFaces } from '@domain/contracts/font-provider';
 import {
   type ConversionError,
   type Result,
   conversionError,
   err,
   ok,
-} from '../../domain/models/result';
-import {
-  type FontFamilyEntry,
-  fontFilePath,
-} from '../../shared/theme/font-catalog';
-import { readSupportedCodePoints } from './truetype-cmap';
+} from '@domain/models/result';
+import { type FontFamilyEntry, fontFilePath } from '@shared/theme/font-catalog';
+import { readSupportedCodePoints } from '@infrastructure/fonts/truetype-cmap';
 
 export type FontFileFetcher = (path: string) => Promise<Uint8Array | undefined>;
 

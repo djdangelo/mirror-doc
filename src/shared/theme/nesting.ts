@@ -1,5 +1,5 @@
-import type { ContainerKind } from '../../domain/models/document-visitor';
-import { theme } from './tokens';
+import type { ContainerKind } from '@domain/models/document-visitor';
+import { theme } from '@shared/constants/theme';
 
 export const containerIndentPt = (kind: ContainerKind): number =>
   kind === 'list'

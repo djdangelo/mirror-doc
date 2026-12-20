@@ -1,12 +1,8 @@
-import type { ImageResolution } from '../../domain/contracts/image-resolver';
-import { decodableMimeType } from './image-mime-type';
-import type { ImageTranscoder } from './image-transcoder';
-import { readRasterInfo } from './raster-info';
-
-const UNSUPPORTED: ImageResolution = {
-  status: 'failed',
-  code: 'IMAGE_FORMAT_UNSUPPORTED',
-};
+import type { ImageResolution } from '@domain/contracts/image-resolver';
+import { decodableMimeType } from '@infrastructure/images/image-mime-type';
+import type { ImageTranscoder } from '@infrastructure/images/image-transcoder';
+import { readRasterInfo } from '@infrastructure/images/raster-info';
+import { UNSUPPORTED_IMAGE } from '@infrastructure/constants/images';
 
 const asResolution = (data: Uint8Array): ImageResolution | undefined => {
   const info = readRasterInfo(data);
@@ -28,9 +24,11 @@ export class ImageNormalizer {
     }
     const mimeType = decodableMimeType(data, declaredMimeType);
     if (mimeType === undefined) {
-      return UNSUPPORTED;
+      return UNSUPPORTED_IMAGE;
     }
     const png = await this.transcoder.toPng(data, mimeType);
-    return (png === undefined ? undefined : asResolution(png)) ?? UNSUPPORTED;
+    return (
+      (png === undefined ? undefined : asResolution(png)) ?? UNSUPPORTED_IMAGE
+    );
   }
 }

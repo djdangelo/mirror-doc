@@ -1,11 +1,11 @@
-import type { SourceFileReader } from '../../domain/contracts/source-file-reader';
+import type { SourceFileReader } from '@domain/contracts/source-file-reader';
 import {
   type ConversionError,
   type Result,
   conversionError,
   err,
   ok,
-} from '../../domain/models/result';
+} from '@domain/models/result';
 
 const readWith = async <T>(
   read: () => Promise<T>,

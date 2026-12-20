@@ -1,4 +1,4 @@
-import type { PickedFile } from './picked-files';
+import type { PickedFile } from '@presentation/session/picked-files';
 
 const pathOf = (file: File): string =>
   file.webkitRelativePath === '' ? file.name : file.webkitRelativePath;

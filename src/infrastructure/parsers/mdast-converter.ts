@@ -1,19 +1,22 @@
 import type { Root } from 'mdast';
-import type { ParseResult } from '../../domain/contracts/markdown-parser';
-import { fidelityWarning } from '../../domain/fidelity/fidelity-warnings';
+import type { ParseResult } from '@domain/contracts/markdown-parser';
+import { fidelityWarning } from '@domain/fidelity/fidelity-warnings';
 import type {
   BlockNode,
   DocumentModel,
   FootnoteDefinition,
-} from '../../domain/models/document-ast';
-import { inlineToPlainText } from '../../domain/models/inline-text';
-import { convertBlocks } from './block-converter';
-import type { ConversionContext } from './conversion-context';
-import { FootnoteRegistry } from './footnote-registry';
-import { convertFootnotes } from './footnote-converter';
-import { type FrontMatter, readFrontMatter } from './front-matter';
-import { indexAssociations } from './mdast-index';
-import { WarningCollector } from './warning-collector';
+} from '@domain/models/document-ast';
+import { inlineToPlainText } from '@domain/models/inline-text';
+import { convertBlocks } from '@infrastructure/parsers/block-converter';
+import type { ConversionContext } from '@infrastructure/parsers/conversion-context';
+import { FootnoteRegistry } from '@infrastructure/parsers/footnote-registry';
+import { convertFootnotes } from '@infrastructure/parsers/footnote-converter';
+import {
+  type FrontMatter,
+  readFrontMatter,
+} from '@infrastructure/parsers/front-matter';
+import { indexAssociations } from '@infrastructure/parsers/mdast-index';
+import { WarningCollector } from '@infrastructure/parsers/warning-collector';
 
 const firstHeadingTitle = (
   blocks: readonly BlockNode[],

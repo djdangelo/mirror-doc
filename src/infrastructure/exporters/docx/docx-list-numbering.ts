@@ -1,7 +1,7 @@
 import { LevelFormat, type NumberingDefinition } from 'docx';
-import { type BulletShape, theme } from '../../../shared/theme/tokens';
-
-const ORDERED_LEVEL_TEXT = '%1.';
+import { type BulletShape } from '@shared/theme/tokens';
+import { theme } from '@shared/constants/theme';
+import { ORDERED_LEVEL_TEXT } from '@infrastructure/constants/docx';
 
 export class DocxListNumbering {
   private orderedLists = 0;

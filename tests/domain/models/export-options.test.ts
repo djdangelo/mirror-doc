@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
-  FONT_FAMILY_IDS,
-  PAGE_SIZE_IDS,
   isExportFormat,
   isFontFamilyId,
   isPageSizeId,
-} from '../../../src/domain/models/export-options';
+} from '@domain/models/export-options';
+import {
+  FONT_FAMILY_IDS,
+  PAGE_SIZE_IDS,
+} from '@domain/constants/export-options';
 
 describe('export option guards', () => {
   it('accepts every catalog id', () => {

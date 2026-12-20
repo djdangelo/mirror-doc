@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
-  LANGUAGE_PREFERENCE_KEY,
   detectLanguage,
   initialLanguage,
   saveLanguage,
-} from '../../../src/presentation/i18n/language';
-import { MemoryPreferences } from '../memory-preferences';
+} from '@presentation/i18n/language';
+import { LANGUAGE_PREFERENCE_KEY } from '@presentation/constants/preferences';
+import { MemoryPreferences } from '@tests/presentation/memory-preferences';
 
 describe('language', () => {
   it('uses Spanish for any es-* browser language and English otherwise', () => {

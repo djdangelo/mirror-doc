@@ -1,10 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type {
-  FontFaces,
-  FontSet,
-} from '../../../src/domain/contracts/font-provider';
-import type { DocumentModel } from '../../../src/domain/models/document-ast';
-import { FontGlyphCoverageAnalyzer } from '../../../src/infrastructure/fidelity/font-glyph-coverage-analyzer';
+import type { FontFaces, FontSet } from '@domain/contracts/font-provider';
+import type { DocumentModel } from '@domain/models/document-ast';
+import { FontGlyphCoverageAnalyzer } from '@infrastructure/fidelity/font-glyph-coverage-analyzer';
 
 const facesCovering = (characters: string): FontFaces => {
   const empty = new Uint8Array();

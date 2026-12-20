@@ -1,9 +1,14 @@
 import { BorderStyle, LineRuleType, Paragraph, TextRun } from 'docx';
-import type { FootnoteDefinition } from '../../../domain/models/document-ast';
-import { theme } from '../../../shared/theme/tokens';
-import type { BlockElement } from './docx-box';
-import type { DocxBlockRenderer } from './docx-block-renderer';
-import { borderEighths, docxColor, halfPoints, twips } from './docx-units';
+import type { FootnoteDefinition } from '@domain/models/document-ast';
+import { theme } from '@shared/constants/theme';
+import type { BlockElement } from '@infrastructure/exporters/docx/docx-box';
+import type { DocxBlockRenderer } from '@infrastructure/exporters/docx/docx-block-renderer';
+import {
+  borderEighths,
+  docxColor,
+  halfPoints,
+  twips,
+} from '@infrastructure/exporters/docx/docx-units';
 
 const separator = (contentWidthPt: number): Paragraph => {
   const tokens = theme.footnotes;

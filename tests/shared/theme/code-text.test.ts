@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { codeLines, expandTabs } from '../../../src/shared/theme/code-text';
+import { codeLines, expandTabs } from '@shared/theme/code-text';
 
 describe('expandTabs', () => {
   it('advances each tab to the next tab stop', () => {

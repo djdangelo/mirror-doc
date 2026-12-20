@@ -1,5 +1,9 @@
 import type { Root } from 'mdast';
 import { parse } from 'yaml';
+import {
+  YAML_LOG_LEVEL,
+  FRONT_MATTER_FORMAT,
+} from '@infrastructure/constants/parsers';
 
 export type FrontMatter =
   | { readonly status: 'absent' }
@@ -23,7 +27,7 @@ const readTitle = (data: unknown): string | undefined => {
 
 const parseYaml = (source: string): FrontMatter => {
   try {
-    const title = readTitle(parse(source, { logLevel: 'error' }));
+    const title = readTitle(parse(source, { logLevel: YAML_LOG_LEVEL }));
     return title === undefined
       ? { status: 'parsed' }
       : { status: 'parsed', title };
@@ -34,5 +38,7 @@ const parseYaml = (source: string): FrontMatter => {
 
 export const readFrontMatter = (root: Root): FrontMatter => {
   const first = root.children[0];
-  return first?.type === 'yaml' ? parseYaml(first.value) : { status: 'absent' };
+  return first?.type === FRONT_MATTER_FORMAT
+    ? parseYaml(first.value)
+    : { status: 'absent' };
 };

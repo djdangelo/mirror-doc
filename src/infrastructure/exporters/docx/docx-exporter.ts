@@ -2,16 +2,16 @@ import { Packer } from 'docx';
 import type {
   DocumentExporter,
   ExportInput,
-} from '../../../domain/contracts/document-exporter';
-import type { ExportFormat } from '../../../domain/models/export-options';
+} from '@domain/contracts/document-exporter';
+import type { ExportFormat } from '@domain/models/export-options';
 import {
   type ConversionError,
   type Result,
   conversionError,
   err,
   ok,
-} from '../../../domain/models/result';
-import { buildDocxDocument } from './docx-document-builder';
+} from '@domain/models/result';
+import { buildDocxDocument } from '@infrastructure/exporters/docx/docx-document-builder';
 
 export class DocxExporter implements DocumentExporter {
   readonly format: ExportFormat = 'docx';

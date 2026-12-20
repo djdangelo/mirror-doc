@@ -1,15 +1,16 @@
-import { readCharacterMap } from './truetype-cmap';
-import { findTable, fontView } from './truetype-tables';
-
-const HEAD_TAG = 'head';
-const HHEA_TAG = 'hhea';
-const HMTX_TAG = 'hmtx';
-const UNITS_PER_EM_OFFSET = 18;
-const ASCENDER_OFFSET = 4;
-const DESCENDER_OFFSET = 6;
-const HORIZONTAL_METRICS_COUNT_OFFSET = 34;
-const HORIZONTAL_METRIC_SIZE = 4;
-const MISSING_GLYPH = 0;
+import { readCharacterMap } from '@infrastructure/fonts/truetype-cmap';
+import { findTable, fontView } from '@infrastructure/fonts/truetype-tables';
+import {
+  HEAD_TAG,
+  HHEA_TAG,
+  HMTX_TAG,
+  UNITS_PER_EM_OFFSET,
+  ASCENDER_OFFSET,
+  DESCENDER_OFFSET,
+  HORIZONTAL_METRICS_COUNT_OFFSET,
+  HORIZONTAL_METRIC_SIZE,
+} from '@infrastructure/constants/truetype';
+import { MISSING_GLYPH } from '@infrastructure/constants/truetype';
 
 export interface FontMetrics {
   readonly ascent: number;

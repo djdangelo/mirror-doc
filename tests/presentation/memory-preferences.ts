@@ -1,4 +1,4 @@
-import type { PreferenceStore } from '../../src/domain/contracts/preference-store';
+import type { PreferenceStore } from '@domain/contracts/preference-store';
 
 export class MemoryPreferences implements PreferenceStore {
   readonly values = new Map<string, string>();

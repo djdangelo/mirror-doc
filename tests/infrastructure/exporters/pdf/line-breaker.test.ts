@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import type { InlineNode } from '../../../../src/domain/models/document-ast';
+import type { InlineNode } from '@domain/models/document-ast';
 import {
   type Piece,
   baseTextStyle,
   inlinePieces,
   textPieces,
-} from '../../../../src/infrastructure/exporters/pdf/layout/inline-pieces';
+} from '@infrastructure/exporters/pdf/layout/inline-pieces';
 import {
   type Line,
   breakLines,
-} from '../../../../src/infrastructure/exporters/pdf/layout/line-breaker';
-import { fixedMeasurer } from './fake-metrics';
+} from '@infrastructure/exporters/pdf/layout/line-breaker';
+import { fixedMeasurer } from '@tests/infrastructure/exporters/pdf/fake-metrics';
 
 // Con las métricas falsas, cada carácter mide 5 pt a 10 pt de tamaño.
 const style = baseTextStyle(10);

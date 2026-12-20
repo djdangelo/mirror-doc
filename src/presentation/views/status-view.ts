@@ -1,7 +1,7 @@
-import type { ConversionError } from '../../domain/models/result';
-import type { Localizer } from '../i18n/localizer';
-import { createElement } from '../dom/create-element';
-import { UI } from './ui-classes';
+import type { ConversionError } from '@domain/models/result';
+import type { Localizer } from '@presentation/i18n/localizer';
+import { createElement } from '@presentation/dom/create-element';
+import { UI } from '@presentation/constants/ui-classes';
 
 type Status =
   | { readonly type: 'idle' }
@@ -27,14 +27,13 @@ export const statusView = (
   const errorBox = (errors: readonly ConversionError[]): HTMLElement => {
     const t = localizer.translator;
     const box = createElement(document, 'div', {
-      className:
-        'flex items-start justify-between gap-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800',
+      className: UI.errorBox,
       attributes: { role: 'alert' },
     });
     const text = createElement(document, 'div');
     text.append(
       createElement(document, 'p', {
-        className: 'font-semibold',
+        className: UI.errorTitle,
         text: t.t('error.title'),
       }),
       ...errors.map((error) =>
@@ -61,8 +60,7 @@ export const statusView = (
       case 'done':
         element.replaceChildren(
           createElement(document, 'p', {
-            className:
-              'rounded-md border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-800',
+            className: UI.doneNotice,
             text: localizer.translator.t('export.done', {
               name: status.fileName,
             }),

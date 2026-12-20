@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { readRasterInfo } from '../../../src/infrastructure/images/raster-info';
-import { gifBytes, jpegBytes, pngBytes } from './image-bytes';
+import { readRasterInfo } from '@infrastructure/images/raster-info';
+import {
+  gifBytes,
+  jpegBytes,
+  pngBytes,
+} from '@tests/infrastructure/images/image-bytes';
 
 describe('readRasterInfo', () => {
   it('reads the size of a PNG from its header', () => {

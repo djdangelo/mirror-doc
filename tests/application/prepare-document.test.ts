@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { PrepareDocumentUseCase } from '../../src/application/prepare-document';
-import { fidelityWarning } from '../../src/domain/fidelity/fidelity-warnings';
+import { PrepareDocumentUseCase } from '@application/prepare-document';
+import { fidelityWarning } from '@domain/fidelity/fidelity-warnings';
 import {
   MapImageResolver,
   fixedAnalyzer,
   fixedParser,
   pngImage,
-} from './fakes';
+} from '@tests/application/fakes';
 
 describe('PrepareDocumentUseCase', () => {
   it('parses, resolves images and joins every warning without loading fonts', async () => {

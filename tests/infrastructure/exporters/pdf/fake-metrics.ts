@@ -1,9 +1,9 @@
 // Métricas falsas: todos los caracteres miden medio em, para cálculos exactos en los tests.
-import type { FontMetrics } from '../../../../src/infrastructure/fonts/truetype-metrics';
+import type { FontMetrics } from '@infrastructure/fonts/truetype-metrics';
 import {
   type FaceMetrics,
   TextMeasurer,
-} from '../../../../src/infrastructure/exporters/pdf/layout/text-measurer';
+} from '@infrastructure/exporters/pdf/layout/text-measurer';
 
 const fixed: FontMetrics = {
   ascent: 0.8,

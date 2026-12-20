@@ -2,16 +2,22 @@ import type {
   BlockNode,
   InlineNode,
   ListItemNode,
-} from '../../../../domain/models/document-ast';
-import { gapBetweenBlocks } from '../../../../shared/theme/block-spacing';
-import { codeLines } from '../../../../shared/theme/code-text';
+} from '@domain/models/document-ast';
+import { gapBetweenBlocks } from '@shared/theme/block-spacing';
+import { codeLines } from '@shared/theme/code-text';
+import { bulletShapeForDepth, inlineCodeSizePt } from '@shared/theme/tokens';
+import { theme } from '@shared/constants/theme';
 import {
-  bulletShapeForDepth,
-  inlineCodeSizePt,
-  theme,
-} from '../../../../shared/theme/tokens';
-import { type FlowUnit, gapUnit, padUnits, withCommands } from './flow';
-import { baseTextStyle, inlinePieces, textPieces } from './inline-pieces';
+  type FlowUnit,
+  gapUnit,
+  padUnits,
+  withCommands,
+} from '@infrastructure/exporters/pdf/layout/flow';
+import {
+  baseTextStyle,
+  inlinePieces,
+  textPieces,
+} from '@infrastructure/exporters/pdf/layout/inline-pieces';
 import {
   type BlockContext,
   type LayoutEnvironment,
@@ -19,9 +25,12 @@ import {
   lineUnits,
   pieceFrame,
   wrapPieces,
-} from './layout-context';
-import { type ListMarker, markerCommands } from './list-markers';
-import { TableLayout } from './table-layout';
+} from '@infrastructure/exporters/pdf/layout/layout-context';
+import {
+  type ListMarker,
+  markerCommands,
+} from '@infrastructure/exporters/pdf/layout/list-markers';
+import { TableLayout } from '@infrastructure/exporters/pdf/layout/table-layout';
 
 type BlockOf<T extends BlockNode['type']> = Extract<BlockNode, { type: T }>;
 
