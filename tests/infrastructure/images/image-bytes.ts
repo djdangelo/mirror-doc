@@ -78,3 +78,47 @@ export const gifBytes = (): Uint8Array<ArrayBuffer> =>
 
 export const textBytes = (text: string): Uint8Array<ArrayBuffer> =>
   new TextEncoder().encode(text);
+
+// PNG completo y decodificable (RGB de un solo color), para jsPDF.
+const crcTable = Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k += 1) {
+    c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  }
+  return c >>> 0;
+});
+
+const crc32 = (bytes: readonly number[]): number => {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc = (crcTable[(crc ^ byte) & 0xff] ?? 0) ^ (crc >>> 8);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+};
+
+const chunk = (type: string, data: readonly number[]): number[] => {
+  const body = [...ascii(type), ...data];
+  return [...u32(data.length), ...body, ...u32(crc32(body))];
+};
+
+export const decodablePngBytes = (
+  width: number,
+  height: number,
+  compress: (raw: Uint8Array) => Uint8Array,
+): Uint8Array<ArrayBuffer> => {
+  const row = [0, ...Array.from({ length: width }, () => [200, 40, 40]).flat()];
+  const raw = new Uint8Array(Array.from({ length: height }, () => row).flat());
+  return new Uint8Array([
+    0x89,
+    0x50,
+    0x4e,
+    0x47,
+    0x0d,
+    0x0a,
+    0x1a,
+    0x0a,
+    ...chunk('IHDR', [...u32(width), ...u32(height), 8, 2, 0, 0, 0]),
+    ...chunk('IDAT', [...compress(raw)]),
+    ...chunk('IEND', []),
+  ]);
+};
