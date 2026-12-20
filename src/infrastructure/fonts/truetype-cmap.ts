@@ -1,6 +1,5 @@
-const TABLE_COUNT_OFFSET = 4;
-const TABLE_DIRECTORY_OFFSET = 12;
-const TABLE_RECORD_SIZE = 16;
+import { findTable, fontView } from './truetype-tables';
+
 const ENCODING_RECORD_OFFSET = 4;
 const ENCODING_RECORD_SIZE = 8;
 const CMAP_TAG = 'cmap';
@@ -23,25 +22,6 @@ interface Subtable {
   readonly format: number;
   readonly offset: number;
 }
-
-const readTag = (view: DataView, offset: number): string =>
-  String.fromCharCode(
-    view.getUint8(offset),
-    view.getUint8(offset + 1),
-    view.getUint8(offset + 2),
-    view.getUint8(offset + 3),
-  );
-
-const findCmapOffset = (view: DataView): number | undefined => {
-  const tableCount = view.getUint16(TABLE_COUNT_OFFSET);
-  for (let index = 0; index < tableCount; index += 1) {
-    const record = TABLE_DIRECTORY_OFFSET + index * TABLE_RECORD_SIZE;
-    if (readTag(view, record) === CMAP_TAG) {
-      return view.getUint32(record + 8);
-    }
-  }
-  return undefined;
-};
 
 const isUnicodeEncoding = (platformId: number, encodingId: number): boolean =>
   platformId === PLATFORM_UNICODE ||
@@ -88,7 +68,7 @@ const segmentGlyph = (
 const readSegmentMapping = (
   view: DataView,
   offset: number,
-  codePoints: Set<number>,
+  glyphs: Map<number, number>,
 ): void => {
   const segmentCount = view.getUint16(offset + 6) / 2;
   const endCodes = offset + 14;
@@ -104,11 +84,15 @@ const readSegmentMapping = (
     const delta = view.getUint16(deltas + segment * 2);
     const rangeOffsetPosition = rangeOffsets + segment * 2;
     for (let codePoint = start; codePoint <= end; codePoint += 1) {
-      if (
-        segmentGlyph(view, codePoint, start, delta, rangeOffsetPosition) !==
-        MISSING_GLYPH
-      ) {
-        codePoints.add(codePoint);
+      const glyph = segmentGlyph(
+        view,
+        codePoint,
+        start,
+        delta,
+        rangeOffsetPosition,
+      );
+      if (glyph !== MISSING_GLYPH) {
+        glyphs.set(codePoint, glyph);
       }
     }
   }
@@ -117,7 +101,7 @@ const readSegmentMapping = (
 const readSegmentedCoverage = (
   view: DataView,
   offset: number,
-  codePoints: Set<number>,
+  glyphs: Map<number, number>,
 ): void => {
   const groupCount = view.getUint32(offset + 12);
   for (let group = 0; group < groupCount; group += 1) {
@@ -126,8 +110,9 @@ const readSegmentedCoverage = (
     const end = Math.min(view.getUint32(record + 4), LAST_CODE_POINT);
     const startGlyph = view.getUint32(record + 8);
     for (let codePoint = start; codePoint <= end; codePoint += 1) {
-      if (startGlyph + codePoint - start !== MISSING_GLYPH) {
-        codePoints.add(codePoint);
+      const glyph = startGlyph + codePoint - start;
+      if (glyph !== MISSING_GLYPH) {
+        glyphs.set(codePoint, glyph);
       }
     }
   }
@@ -145,8 +130,10 @@ const preferredSubtable = (
   return undefined;
 };
 
-const readCodePoints = (view: DataView): ReadonlySet<number> | undefined => {
-  const cmapOffset = findCmapOffset(view);
+export const readCharacterMap = (
+  view: DataView,
+): ReadonlyMap<number, number> | undefined => {
+  const cmapOffset = findTable(view, CMAP_TAG);
   if (cmapOffset === undefined) {
     return undefined;
   }
@@ -154,22 +141,21 @@ const readCodePoints = (view: DataView): ReadonlySet<number> | undefined => {
   if (subtable === undefined) {
     return undefined;
   }
-  const codePoints = new Set<number>();
+  const glyphs = new Map<number, number>();
   if (subtable.format === SEGMENTED_COVERAGE_FORMAT) {
-    readSegmentedCoverage(view, subtable.offset, codePoints);
+    readSegmentedCoverage(view, subtable.offset, glyphs);
   } else {
-    readSegmentMapping(view, subtable.offset, codePoints);
+    readSegmentMapping(view, subtable.offset, glyphs);
   }
-  return codePoints;
+  return glyphs;
 };
 
 export const readSupportedCodePoints = (
   font: Uint8Array,
 ): ReadonlySet<number> | undefined => {
   try {
-    return readCodePoints(
-      new DataView(font.buffer, font.byteOffset, font.byteLength),
-    );
+    const glyphs = readCharacterMap(fontView(font));
+    return glyphs === undefined ? undefined : new Set(glyphs.keys());
   } catch {
     return undefined;
   }
