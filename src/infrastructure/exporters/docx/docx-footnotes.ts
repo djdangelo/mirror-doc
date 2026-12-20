@@ -49,6 +49,7 @@ export const footnoteSection = (
   const layout = {
     depth: 0,
     listDepth: 0,
+    inListItem: false,
     indentPt: 0,
     boxWidthPt: contentWidthPt,
     sizePt,

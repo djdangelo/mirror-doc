@@ -17,6 +17,7 @@ import type {
   InlineNode,
   ListItemNode,
 } from '../../../domain/models/document-ast';
+import { gapBetweenBlocks } from '../../../shared/theme/block-spacing';
 import { codeLines } from '../../../shared/theme/code-text';
 import {
   bulletShapeForDepth,
@@ -32,6 +33,7 @@ import { borderEighths, docxColor, halfPoints, twips } from './docx-units';
 export interface BlockLayout {
   readonly depth: number;
   readonly listDepth: number;
+  readonly inListItem: boolean;
   readonly indentPt: number;
   readonly boxWidthPt: number;
   readonly sizePt: number;
@@ -53,17 +55,6 @@ const HEADING_STYLES = {
   5: DocxHeadingLevel.HEADING_5,
   6: DocxHeadingLevel.HEADING_6,
 } as const satisfies Record<HeadingLevel, string>;
-
-const gapAfter = (block: BlockNode): number => {
-  switch (block.type) {
-    case 'heading':
-      return theme.headings[block.level].spaceAfterPt;
-    case 'paragraph':
-      return theme.spacing.paragraphAfterPt;
-    default:
-      return theme.spacing.blockGapPt;
-  }
-};
 
 const availableWidth = (layout: BlockLayout): number =>
   layout.boxWidthPt - layout.indentPt;
@@ -104,7 +95,10 @@ export class DocxBlockRenderer {
     return [
       ...leadParagraph,
       ...blocks.flatMap((block, index) => {
-        const gapPt = index === lastIndex ? trailingGapPt : gapAfter(block);
+        const gapPt =
+          index === lastIndex
+            ? trailingGapPt
+            : gapBetweenBlocks(block, blocks[index + 1], layout.inListItem);
         return index === 0 && lead !== undefined && block.type === 'paragraph'
           ? [this.paragraph(block.children, layout, gapPt, lead)]
           : this.renderBlock(block, layout, gapPt);
@@ -195,7 +189,7 @@ export class DocxBlockRenderer {
     layout: BlockLayout,
     gapPt: number,
   ): readonly BlockElement[] {
-    const inner = { ...layout, depth: layout.depth + 1 };
+    const inner = { ...layout, depth: layout.depth + 1, inListItem: false };
     if (!isNestable(layout)) {
       return this.renderBlocks(block.children, inner, gapPt);
     }
@@ -270,6 +264,7 @@ export class DocxBlockRenderer {
       ...layout,
       depth: layout.depth + 1,
       listDepth: layout.listDepth + 1,
+      inListItem: true,
       indentPt: isNestable(layout)
         ? layout.indentPt + theme.list.indentPt
         : layout.indentPt,

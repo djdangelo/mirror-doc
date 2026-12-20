@@ -48,6 +48,7 @@ export const buildDocxDocument = (input: ExportInput): Document => {
     {
       depth: 0,
       listDepth: 0,
+      inListItem: false,
       indentPt: 0,
       boxWidthPt: area.widthPt,
       sizePt: theme.typography.bodySizePt,
