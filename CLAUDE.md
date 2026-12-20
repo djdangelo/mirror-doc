@@ -69,6 +69,7 @@ src/
   infrastructure/
     parsers/         RemarkMarkdownParser
     fidelity/        implementación de FidelityAnalyzer
+    http/            fetchBytes, compartido por fuentes e imágenes
     images/          BrowserImageResolver
     fonts/           StaticFontProvider
     exporters/       DocxExporter, PdfExporter, BrowserDownloadService
