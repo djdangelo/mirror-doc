@@ -1,16 +1,7 @@
 import type { DocumentExporter } from '../domain/contracts/document-exporter';
 import type { ExportResult } from '../domain/contracts/export-result';
 import type { FontProvider } from '../domain/contracts/font-provider';
-import type {
-  ImageResolver,
-  SessionFile,
-} from '../domain/contracts/image-resolver';
-import type { MarkdownParser } from '../domain/contracts/markdown-parser';
-import type {
-  FidelityAnalyzer,
-  GlyphCoverageAnalyzer,
-} from '../domain/fidelity/fidelity-warnings';
-import type { ExportOptions } from '../domain/models/export-options';
+import type { GlyphCoverageAnalyzer } from '../domain/fidelity/fidelity-warnings';
 import {
   type ConversionError,
   type Result,
@@ -18,28 +9,29 @@ import {
   err,
   ok,
 } from '../domain/models/result';
-import { collectImageSources } from './collect-image-sources';
 import { exportFileName } from './export-file-name';
-import { resolveImages } from './resolve-images';
+import {
+  type PrepareDocumentDependencies,
+  type PrepareDocumentRequest,
+  PrepareDocumentUseCase,
+} from './prepare-document';
 
-export interface ConvertMarkdownRequest {
-  readonly rawMarkdown: string;
-  readonly sessionFiles: readonly SessionFile[];
+export interface ConvertMarkdownRequest extends PrepareDocumentRequest {
   readonly sourceFileName?: string;
-  readonly options: ExportOptions;
 }
 
-export interface ConvertMarkdownDependencies {
-  readonly parser: MarkdownParser;
-  readonly imageResolver: ImageResolver;
-  readonly fidelityAnalyzer: FidelityAnalyzer;
+export interface ConvertMarkdownDependencies extends PrepareDocumentDependencies {
   readonly glyphCoverageAnalyzer: GlyphCoverageAnalyzer;
   readonly fontProvider: FontProvider;
   readonly exporters: readonly DocumentExporter[];
 }
 
 export class ConvertMarkdownUseCase {
-  constructor(private readonly dependencies: ConvertMarkdownDependencies) {}
+  private readonly prepare: PrepareDocumentUseCase;
+
+  constructor(private readonly dependencies: ConvertMarkdownDependencies) {
+    this.prepare = new PrepareDocumentUseCase(dependencies);
+  }
 
   async execute(
     request: ConvertMarkdownRequest,
@@ -52,17 +44,8 @@ export class ConvertMarkdownUseCase {
       return err(conversionError('EXPORT_FAILED', options.format));
     }
 
-    const parsed = this.dependencies.parser.parse(request.rawMarkdown);
-    const { document } = parsed;
-    const resolved = await resolveImages(
-      this.dependencies.imageResolver,
-      collectImageSources(document),
-      request.sessionFiles,
-    );
-    const structural = this.dependencies.fidelityAnalyzer.analyze(
-      document,
-      options,
-    );
+    const prepared = await this.prepare.execute(request);
+    const { document } = prepared;
 
     const fonts = await this.dependencies.fontProvider.load(options.fontFamily);
     if (!fonts.ok) {
@@ -75,7 +58,7 @@ export class ConvertMarkdownUseCase {
 
     const exported = await exporter.export({
       document,
-      images: resolved.images,
+      images: prepared.images,
       fonts: fonts.value,
       options,
     });
@@ -91,12 +74,7 @@ export class ConvertMarkdownUseCase {
         options.format,
       ),
       blob: exported.value,
-      warnings: [
-        ...parsed.warnings,
-        ...resolved.warnings,
-        ...structural.warnings,
-        ...glyphWarnings,
-      ],
+      warnings: [...prepared.warnings, ...glyphWarnings],
     });
   }
 }
