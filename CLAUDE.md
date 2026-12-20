@@ -33,41 +33,55 @@ Las reglas de limpieza (sección 3) aplican a todo lo que está en `src/`. Los a
 - Una responsabilidad por módulo y por función. Parseo, estilos, generación del archivo, descarga y manipulación de UI nunca conviven en la misma función.
 - Los exportadores implementan `DocumentExporter` y trabajan sobre `DocumentModel`, nunca sobre Markdown crudo ni sobre el mdast de remark.
 - Agregar un formato de exportación nuevo se hace con una implementación nueva de `DocumentExporter`, sin modificar las existentes.
-- Ningún valor visual (tipografía, tamaños, márgenes, colores, espaciados, escala de encabezados, tamaños de página, fuentes) se escribe fuera de `src/shared/theme`. Exportadores y vista previa leen los mismos tokens.
+- Ningún valor visual (tipografía, tamaños, márgenes, colores, espaciados, escala de encabezados, tamaños de página, fuentes) se escribe fuera de `src/shared/constants` (`theme.ts`, `page-sizes.ts`, `font-catalog.ts`). Exportadores y vista previa leen los mismos tokens; `src/shared/theme` contiene sus tipos y las funciones derivadas.
 - Prohibido duplicar lógica: si dos módulos necesitan lo mismo, se extrae.
 
-### 3. Limpieza (en `src/`)
+### 3. Constantes
+
+- Toda constante de módulo vive en la carpeta `constants/` de su capa (`src/<capa>/constants/<tema>.ts`), nunca junto al código que la usa. Fuera de `constants/`, el nivel de módulo solo declara funciones, clases, tipos e interfaces.
+- Dentro de las funciones no hay literales mágicos: números distintos de `-1`, `0`, `1` y `2`, expresiones regulares, clases CSS, cabeceras, tipos MIME u opciones de librerías se nombran en `constants/`. Los literales de uniones tipadas (discriminantes, códigos de error y de advertencia) se escriben en línea.
+- Excepciones: `src/main.ts` (raíz de composición) y los diccionarios `src/presentation/i18n/es.ts` y `en.ts`.
+
+### 4. Importaciones
+
+- Siempre por alias de capa: `@domain/...`, `@application/...`, `@infrastructure/...`, `@shared/...`, `@presentation/...` y, en los tests, `@tests/...`. Prohibidas las rutas relativas, salvo las hojas de estilo (`.css`).
+- Los alias se declaran en `tsconfig.base.json` (`paths`) y en `vite.config.ts` (`resolve.alias`); deben coincidir.
+
+### 5. Limpieza (en `src/`)
 
 - Sin comentarios, incluidas las directivas `eslint-disable`.
 - Sin código comentado.
 - Sin `console.log`, `console.warn` ni `console.error`.
 
-### 4. Errores
+### 6. Errores
 
 - Los fallos esperables se devuelven como `Result<T, ConversionError>` (`src/domain/models/result.ts`); no se lanzan excepciones entre capas.
 - Las excepciones de librerías externas se capturan en `infrastructure` y se convierten en `ConversionError`.
 - `presentation` muestra los errores en la UI, traducidos a partir de su `code`.
 
-### 5. Testabilidad
+### 7. Testabilidad
 
 - Dominio, análisis de fidelidad y adaptadores son puros y no tocan el DOM, salvo donde el contrato lo exige (descarga, lectura de archivos, red, canvas).
 - Todo acceso al navegador queda detrás de un contrato de `src/domain/contracts`.
 
-### 6. Aplicación automática
+### 8. Aplicación automática
 
-ESLint hace cumplir: `no-console`, `@typescript-eslint/no-explicit-any`, `@typescript-eslint/no-non-null-assertion`, `@typescript-eslint/no-unsafe-type-assertion`, la regla local `no-comments` sobre `src/**` y `no-restricted-imports` por capa. Antes de dar un cambio por terminado: `npm run typecheck`, `npm run lint` y `npm run test`.
+ESLint hace cumplir: `no-console`, `@typescript-eslint/no-explicit-any`, `@typescript-eslint/no-non-null-assertion`, `@typescript-eslint/no-unsafe-type-assertion`, `@typescript-eslint/no-magic-numbers`, las reglas locales `no-comments` y `constants-in-constants-folder` sobre `src/**`, y `no-restricted-imports` por capa (alias permitidos, sin rutas relativas, sin `@tests` en `src/`). Antes de dar un cambio por terminado: `npm run typecheck`, `npm run lint` y `npm run test`.
 
 ## Arquitectura
 
 ```
 src/
   domain/
+    constants/       valores de catálogo y del documento (formatos, páginas, fuentes, niveles)
     models/          document-ast.ts, export-options.ts, result.ts
     fidelity/        fidelity-warnings.ts
     contracts/       MarkdownParser, ImageResolver, FontProvider, DocumentExporter, FileDownloader, ExportResult,
                      SourceFileReader, PreferenceStore
   application/       ConvertMarkdownUseCase, PrepareDocumentUseCase (vista previa) y orquestación pura
+    constants/       nombres de archivo exportado
   infrastructure/
+    constants/       TrueType, imágenes, docx, pdf, parsers, http, navegador
     parsers/         RemarkMarkdownParser
     fidelity/        implementación de FidelityAnalyzer
     http/            fetchBytes, compartido por fuentes e imágenes
@@ -76,8 +90,11 @@ src/
     files/           BrowserFileReader
     storage/         LocalPreferenceStore
     exporters/       DocxExporter, PdfExporter, BrowserDownloadService
-  shared/theme/      tokens visuales, catálogo de páginas y de fuentes
+  shared/
+    constants/       tokens visuales, catálogo de páginas y de fuentes, unidades
+    theme/           tipos del tema y funciones derivadas (áreas, espaciado, ajuste de imágenes)
   presentation/      carga, editor, vista previa, selectores, advertencias, errores, descarga
+    constants/       clases de la UI y de la vista previa, claves de preferencias, idiomas
     i18n/            diccionarios es y en
   main.ts            raíz de composición
 public/fonts/        TTF de las fuentes del catálogo
