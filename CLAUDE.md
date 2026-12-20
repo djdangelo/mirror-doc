@@ -64,14 +64,17 @@ src/
   domain/
     models/          document-ast.ts, export-options.ts, result.ts
     fidelity/        fidelity-warnings.ts
-    contracts/       MarkdownParser, ImageResolver, FontProvider, DocumentExporter, FileDownloader, ExportResult
-  application/       ConvertMarkdownUseCase y orquestación pura
+    contracts/       MarkdownParser, ImageResolver, FontProvider, DocumentExporter, FileDownloader, ExportResult,
+                     SourceFileReader, PreferenceStore
+  application/       ConvertMarkdownUseCase, PrepareDocumentUseCase (vista previa) y orquestación pura
   infrastructure/
     parsers/         RemarkMarkdownParser
     fidelity/        implementación de FidelityAnalyzer
     http/            fetchBytes, compartido por fuentes e imágenes
     images/          BrowserImageResolver
-    fonts/           StaticFontProvider
+    fonts/           StaticFontProvider y lectura de métricas TrueType
+    files/           BrowserFileReader
+    storage/         LocalPreferenceStore
     exporters/       DocxExporter, PdfExporter, BrowserDownloadService
   shared/theme/      tokens visuales, catálogo de páginas y de fuentes
   presentation/      carga, editor, vista previa, selectores, advertencias, errores, descarga
