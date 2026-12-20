@@ -1,14 +1,8 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { StaticFontProvider } from '../../../src/infrastructure/fonts/static-font-provider';
 import type { HttpFetch } from '../../../src/infrastructure/http/fetch-bytes';
+import { PUBLIC_BASE_URL as BASE_URL, publicFile } from '../public-fonts';
 import { format4Subtable, trueTypeFont } from './truetype-builder';
-
-const BASE_URL = 'https://app.test/';
-const publicFile = (path: string): Uint8Array<ArrayBuffer> =>
-  new Uint8Array(
-    readFileSync(new URL(`../../../public/${path}`, import.meta.url)),
-  );
 
 // Sirve las TTF de public/ y cuenta las peticiones por ruta.
 class PublicFolderFetch {
