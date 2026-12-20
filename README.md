@@ -2,8 +2,6 @@
 
 Convierte Markdown (`.md`) a **Word (`.docx`)** y **PDF** directamente en el navegador, manteniendo la estructura y el aspecto del original. Sin servidor: tus archivos no salen de tu equipo.
 
-> **Estado:** en construcción.
-
 ## Funcionalidades
 
 - Carga de archivos `.md` o pegado/edición de texto, con vista previa.
