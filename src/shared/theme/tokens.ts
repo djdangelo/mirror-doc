@@ -32,6 +32,8 @@ export interface TypographyTokens {
   readonly footnoteSizePt: number;
   readonly superscriptScale: number;
   readonly superscriptRiseRatio: number;
+  readonly strikePositionRatio: number;
+  readonly decorationThicknessRatio: number;
 }
 
 export interface HeadingRuleTokens {
@@ -65,6 +67,9 @@ export interface ListTokens {
   readonly bulletGlyphs: Readonly<Record<BulletShape, string>>;
   readonly checkboxSizePt: number;
   readonly checkboxBorderWidthPt: number;
+  readonly markerCenterRatio: number;
+  readonly checkmarkPoints: readonly (readonly [number, number])[];
+  readonly checkmarkWidthRatio: number;
 }
 
 export interface TableTokens {
@@ -137,6 +142,8 @@ export const theme: Theme = {
     footnoteSizePt: 9,
     superscriptScale: 0.7,
     superscriptRiseRatio: 0.35,
+    strikePositionRatio: 0.3,
+    decorationThicknessRatio: 0.06,
   },
   headings: {
     1: {
@@ -209,6 +216,13 @@ export const theme: Theme = {
     bulletGlyphs: { disc: '•', circle: '◦', square: '▪' },
     checkboxSizePt: 8,
     checkboxBorderWidthPt: 0.75,
+    markerCenterRatio: 0.33,
+    checkmarkPoints: [
+      [0.22, 0.52],
+      [0.42, 0.72],
+      [0.78, 0.3],
+    ],
+    checkmarkWidthRatio: 0.14,
   },
   table: {
     cellPaddingXPt: 5,
