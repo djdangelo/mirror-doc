@@ -1,0 +1,180 @@
+.md-page {
+  box-sizing: border-box;
+  width: var(--md-page-width);
+  min-height: var(--md-page-height);
+  padding: var(--md-page-margin);
+  font-family: var(--md-font-body);
+  font-size: var(--md-body-size);
+  line-height: var(--md-line-height);
+  color: var(--md-text);
+  overflow-wrap: anywhere;
+}
+
+.md-page,
+.md-quote,
+.md-footnotes {
+  display: flex;
+  flex-direction: column;
+}
+
+.md-page :where(h1, h2, h3, h4, h5, h6, p, pre, ul, ol, blockquote, table, hr) {
+  margin-top: 0;
+}
+
+.md-page :where(h1, h2, h3, h4, h5, h6) {
+  font-weight: bold;
+  line-height: var(--md-line-height);
+}
+
+.md-h1 {
+  margin-top: var(--md-h1-before);
+  font-size: var(--md-h1-size);
+  color: var(--md-h1-color);
+}
+
+.md-h2 {
+  margin-top: var(--md-h2-before);
+  font-size: var(--md-h2-size);
+  color: var(--md-h2-color);
+}
+
+.md-h3 {
+  margin-top: var(--md-h3-before);
+  font-size: var(--md-h3-size);
+  color: var(--md-h3-color);
+}
+
+.md-h4 {
+  margin-top: var(--md-h4-before);
+  font-size: var(--md-h4-size);
+  color: var(--md-h4-color);
+}
+
+.md-h5 {
+  margin-top: var(--md-h5-before);
+  font-size: var(--md-h5-size);
+  color: var(--md-h5-color);
+}
+
+.md-h6 {
+  margin-top: var(--md-h6-before);
+  font-size: var(--md-h6-size);
+  color: var(--md-h6-color);
+}
+
+.md-page > :first-child {
+  margin-top: 0;
+}
+
+.md-rule {
+  padding-bottom: var(--md-rule-gap);
+  border-bottom: var(--md-rule-thickness) solid var(--md-border);
+}
+
+.md-link {
+  color: var(--md-link);
+  text-decoration: underline;
+}
+
+.md-inline-code,
+.md-code-block {
+  font-family: var(--md-font-mono);
+  font-size: var(--md-code-ratio);
+}
+
+.md-inline-code {
+  padding: 0 var(--md-inline-code-padding);
+  background: var(--md-inline-code-bg);
+}
+
+.md-code-block {
+  padding: var(--md-code-padding);
+  border: var(--md-code-border) solid var(--md-border);
+  background: var(--md-code-bg);
+  white-space: pre-wrap;
+  tab-size: var(--md-tab-size);
+}
+
+.md-code-block code {
+  font: inherit;
+}
+
+.md-sup {
+  font-size: var(--md-superscript-scale);
+  line-height: 0;
+  vertical-align: super;
+}
+
+.md-quote {
+  padding-left: var(--md-quote-gap);
+  border-left: var(--md-quote-bar) solid var(--md-border);
+}
+
+.md-list {
+  padding-left: var(--md-list-indent);
+}
+
+.md-flat {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.md-li::marker {
+  color: var(--md-text);
+}
+
+.md-task {
+  position: relative;
+  list-style: none;
+}
+
+.md-checkbox {
+  position: absolute;
+  left: calc(-1 * (var(--md-checkbox-size) + var(--md-marker-gap)));
+  top: calc((var(--md-line-height) * 1em - var(--md-checkbox-size)) / 2);
+  width: var(--md-checkbox-size);
+  height: var(--md-checkbox-size);
+}
+
+.md-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.md-table :is(th, td) {
+  padding: var(--md-table-pad-y) var(--md-table-pad-x);
+  border: var(--md-table-border) solid var(--md-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.md-table th {
+  font-weight: bold;
+  background: var(--md-table-header-bg);
+}
+
+.md-hr {
+  height: var(--md-hr-thickness);
+  margin: var(--md-hr-space) 0;
+  border: 0;
+  background: var(--md-border);
+}
+
+.md-img {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: bottom;
+}
+
+.md-footnotes {
+  margin-top: var(--md-footnote-before);
+  font-size: var(--md-footnote-size);
+}
+
+.md-footnote-separator {
+  width: var(--md-footnote-separator-width);
+  height: var(--md-footnote-separator);
+  margin-bottom: var(--md-paragraph-after);
+  background: var(--md-border);
+}
